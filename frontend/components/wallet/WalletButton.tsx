@@ -65,21 +65,21 @@ export default function WalletButton() {
   // Connected — open, borderless monochrome telemetry strip
   if (status === "connected" || status === "wrong_network") {
     return (
-      <div className="flex items-center gap-4 text-xs text-black dark:text-white">
-        <div className="hidden sm:flex items-center gap-1.5">
+      <div className="flex items-center gap-3 text-xs text-black dark:text-white whitespace-nowrap shrink-0">
+        <div className="hidden lg:flex items-center gap-1.5">
           <span className="text-black/55 dark:text-white/55">RTT</span>
           <span className="font-medium tabular-nums">
             {balanceLoading ? "…" : formatRtt(rttBalance)}
           </span>
         </div>
 
-        <span className="hidden sm:inline opacity-25" aria-hidden="true">|</span>
+        <span className="hidden lg:inline opacity-25" aria-hidden="true">|</span>
 
         <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white shrink-0" aria-hidden="true" />
           <span className="font-medium tabular-nums">{shortenAddress(address ?? "")}</span>
           {chainName && (
-            <span className="hidden lg:inline text-[11px] text-black/55 dark:text-white/55">
+            <span className="hidden xl:inline text-[11px] text-black/55 dark:text-white/55">
               · {chainName}
             </span>
           )}

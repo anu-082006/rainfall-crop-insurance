@@ -81,7 +81,7 @@ export default function Navbar() {
         <Link
           href="/"
           aria-label="AgriShield home"
-          className="flex items-center text-black dark:text-white transition-opacity hover:opacity-80 focus:outline-none"
+          className="flex shrink-0 items-center text-black dark:text-white transition-opacity hover:opacity-80 focus:outline-none mr-4"
         >
           <Logo markClass="h-8 w-8" wordClass="text-[21px]" />
         </Link>
@@ -89,20 +89,20 @@ export default function Navbar() {
         {/* Desktop links — free-standing classic nav with animated sliding underline */}
         <ul
           ref={navListRef}
-          className="relative hidden md:flex items-center gap-8"
+          className="relative hidden md:flex items-center gap-5 lg:gap-8 shrink-0"
           role="list"
         >
           {NAV_LINKS.map(({ href, label }) => {
             const isActive = activeHref === href;
             return (
-              <li key={href}>
+              <li key={href} className="shrink-0">
                 <Link
                   href={href}
                   ref={(node) => {
                     linkRefs.current[href] = node;
                   }}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-block py-1.5 text-xs tracking-wide transition-opacity duration-200 focus:outline-none text-black dark:text-white ${
+                  className={`inline-block whitespace-nowrap py-1.5 text-xs tracking-wide transition-opacity duration-200 focus:outline-none text-black dark:text-white ${
                     isActive
                       ? "opacity-100 font-medium"
                       : "opacity-60 hover:opacity-100 font-light"
