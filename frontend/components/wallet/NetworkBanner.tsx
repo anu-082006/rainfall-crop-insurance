@@ -2,9 +2,7 @@
 
 /**
  * NetworkBanner.tsx
- * Sticky banner shown when the connected wallet is on the wrong network.
- * Covers M3-W02: detect wrong network and show a switch-network action.
- * Borderless, elevated floating shadow design.
+ * Monochrome wrong-network alert strip (M3-W02).
  */
 
 import React from "react";
@@ -14,10 +12,7 @@ import { CHAIN_NAME, CHAIN_ID, MOCK_MODE } from "@/lib/utils/constants";
 export default function NetworkBanner() {
   const { status, isCorrectNetwork, chainName, switchNetwork } = useWallet();
 
-  // In Mock Mode, any network is permitted for simulation without blocking the user
   if (MOCK_MODE) return null;
-
-  // Only show when connected but on the wrong network
   if (status !== "wrong_network" && isCorrectNetwork) return null;
   if (status === "disconnected" || status === "no_metamask" || status === "connecting") return null;
   if (isCorrectNetwork) return null;
@@ -26,16 +21,16 @@ export default function NetworkBanner() {
     <div
       role="alert"
       aria-live="assertive"
-      className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-amber-500/15 dark:bg-amber-950/80 px-4 py-2.5 text-xs font-semibold text-amber-900 dark:text-amber-200 shadow-md backdrop-blur-xl"
+      className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-black/20 dark:border-white/20 bg-white dark:bg-black px-4 py-2.5 text-xs text-black dark:text-white"
     >
       <div className="flex items-center gap-2">
         <svg
-          className="h-4 w-4 text-amber-600 dark:text-amber-400 flex-shrink-0"
+          className="h-4 w-4 flex-shrink-0 text-black dark:text-white"
           fill="none"
           viewBox="0 0 24 24"
-          strokeWidth={2}
+          strokeWidth={1.75}
           stroke="currentColor"
-          aria-hidden
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -44,13 +39,14 @@ export default function NetworkBanner() {
           />
         </svg>
         <span>
-          Wrong network detected: <strong className="text-amber-700 dark:text-amber-300 font-mono">{chainName ?? `Chain ${CHAIN_ID}`}</strong>. Please switch to <strong className="text-amber-700 dark:text-amber-300">{CHAIN_NAME}</strong> (ID: {CHAIN_ID}) to enable contract interactions.
+          Wrong network detected: <strong className="font-medium">{chainName ?? `Chain ${CHAIN_ID}`}</strong>. Switch to{" "}
+          <strong className="font-medium">{CHAIN_NAME}</strong> (ID: {CHAIN_ID}) to enable contract interactions.
         </span>
       </div>
 
       <button
         onClick={switchNetwork}
-        className="flex-shrink-0 rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition-transform hover:scale-105 active:scale-95 focus:outline-none"
+        className="flex-shrink-0 bg-black dark:bg-white text-white dark:text-black px-3.5 py-1.5 text-xs font-medium hover:opacity-85 transition-opacity focus:outline-none cursor-pointer"
       >
         Switch to {CHAIN_NAME}
       </button>

@@ -9,9 +9,9 @@
   --foreground: #0F172A;
   --surface: #FFFFFF;
   --surface-secondary: #F8FAFC;
-  --brand-green: #1a5b55;
-  --brand-green-hover: #22726b;
-  --brand-green-light: #e8f3f2;
+  --brand-green: #0a0a0a;
+  --brand-green-hover: #262626;
+  --brand-green-light: #f1f1f1;
   --accent-amber: #D97706;
   --accent-cyan: #0284C7;
   color-scheme: light;
@@ -23,9 +23,9 @@
   --foreground: #F8FAFC;
   --surface: #0B0F14;
   --surface-secondary: #121820;
-  --brand-green: #1a5b55;
-  --brand-green-hover: #22726b;
-  --brand-green-light: rgba(26, 91, 85, 0.15);
+  --brand-green: #f2f2f2;
+  --brand-green-hover: #d4d4d4;
+  --brand-green-light: rgba(255, 255, 255, 0.1);
   --accent-amber: #F59E0B;
   --accent-cyan: #38BDF8;
   color-scheme: dark;
@@ -180,26 +180,28 @@ select,
 .floating-pill {
   border: none !important;
   border-radius: 9999px;
-  background: rgba(26, 91, 85, 0.1);
-  color: #1a5b55;
+  background: rgba(10, 10, 10, 0.07);
+  color: #0a0a0a;
   font-weight: 600;
 }
 
 .dark .floating-pill {
-  background: rgba(26, 91, 85, 0.22);
-  color: #4ea399;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f2f2f2;
 }
 
 /* Primary Brand Button Styling - clean matte, solid */
 .btn-brand {
-  background-color: #1a5b55;
+  background-color: #0a0a0a;
   color: #FFFFFF;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
   transition: all 0.2s ease;
 }
 
+.dark .btn-brand { background-color: #f2f2f2; color: #0a0a0a; }
+.dark .btn-brand:hover { background-color: #d4d4d4; }
 .btn-brand:hover {
-  background-color: #22726b;
+  background-color: #262626;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
@@ -236,23 +238,45 @@ select,
   animation: telemetryPulse 3s ease-in-out infinite;
 }
 
-/* Custom Smooth Scrollbar */
+/* Ultra-thin Minimal Monochrome Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) #FFFFFF;
+}
+
+html.dark {
+  scrollbar-color: rgba(255, 255, 255, 0.22) #000000;
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #FFFFFF;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 91, 85, 0.3);
-  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(26, 91, 85, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 /* Suppress Next.js 15 devtools overlay and floating indicators */
@@ -264,4 +288,58 @@ div:has(> button[data-nextjs-dev-tools-button]) {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+/* ── Editorial borderless monochrome theme: no enclosing boxes, no pill clutter, pure black/white text ── */
+.floating-panel,
+.glass-panel,
+.floating-card,
+.glass-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.floating-card:hover,
+.glass-card:hover {
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.floating-pill {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  font-weight: 400 !important;
+}
+.floating-navbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.dark .floating-navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Remove rounded & square boxes across app pages while keeping form inputs crisp */
+main :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) {
+  border-radius: 0 !important;
+}
+main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  box-shadow: none !important;
+}
+main h1,
+main h2,
+main h3 {
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Enforce pure monochrome text: black in light mode, white in dark mode */
+:root {
+  --foreground: #000000;
+}
+.dark {
+  --foreground: #FFFFFF;
 }

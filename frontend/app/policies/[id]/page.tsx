@@ -37,7 +37,7 @@ import StatusBadge from "@/components/shared/StatusBadge";
 import RainfallReportCard from "@/components/policies/RainfallReportCard";
 import ResultCard from "@/components/policies/ResultCard";
 import ClaimButton from "@/components/policies/ClaimButton";
-import { CropSproutMascot, ProtectedSproutUmbrella } from "@/components/shared/CropIllustrations";
+import { IconNotFound, IconPolicy } from "@/components/shared/Icons";
 
 export default function PolicyDetailPage() {
   const params = useParams();
@@ -105,7 +105,7 @@ export default function PolicyDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-24 text-center">
-        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#1a5b55] border-t-transparent" />
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-neutral-500 border-t-transparent" />
         <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
           Loading Policy #{rawId}…
         </h2>
@@ -120,14 +120,14 @@ export default function PolicyDetailPage() {
   if (isNaN(policyId)) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <div className="rounded-3xl floating-panel p-8 text-center bg-rose-50/50 dark:bg-rose-950/20 shadow-xl">
-          <h2 className="text-lg font-bold text-rose-800 dark:text-rose-200">Invalid Policy ID</h2>
-          <p className="mt-2 text-sm text-rose-700 dark:text-rose-300">
+        <div className="rounded-3xl floating-panel p-8 text-center bg-transparent dark:bg-transparent shadow-xl">
+          <h2 className="text-lg font-bold text-black dark:text-white">Invalid Policy ID</h2>
+          <p className="mt-2 text-sm text-black dark:text-white">
             The URL contains an invalid policy identifier.
           </p>
           <Link
             href={ROUTES.DASHBOARD}
-            className="mt-5 inline-block rounded-xl bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-rose-500 transition-colors shadow-md"
+            className="mt-5 inline-block rounded-xl bg-transparent px-5 py-2.5 text-xs font-semibold text-white hover:bg-transparent transition-colors shadow-md"
           >
             &larr; Back to Dashboard
           </Link>
@@ -141,7 +141,7 @@ export default function PolicyDetailPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <div className="floating-panel p-8 shadow-xl">
-          <ProtectedSproutUmbrella className="mx-auto h-16 w-16 mb-2" />
+          <IconNotFound className="mx-auto h-14 w-14 mb-2" />
           <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
             Policy #{policyId} Not Found
           </h2>
@@ -152,13 +152,13 @@ export default function PolicyDetailPage() {
           <div className="mt-6 flex justify-center gap-3">
             <button
               onClick={() => router.back()}
-              className="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              className="rounded-xl bg-white dark:bg-black px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white transition-colors cursor-pointer"
             >
               Go Back
             </button>
             <Link
               href={ROUTES.DASHBOARD}
-              className="rounded-xl bg-[#1a5b55] hover:bg-[#22726b] px-4 py-2 text-xs font-bold text-white shadow-md transition-all"
+              className="rounded-xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-4 py-2 text-xs font-bold text-white dark:text-neutral-950 shadow-md transition-all"
             >
               Go to Dashboard
             </Link>
@@ -184,7 +184,7 @@ export default function PolicyDetailPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* ── Breadcrumb & Navigation ────────────────────────────────────────── */}
       <nav aria-label="Breadcrumb" className="text-xs font-mono text-slate-500">
-        <Link href={ROUTES.DASHBOARD} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+        <Link href={ROUTES.DASHBOARD} className="hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors">
           Dashboard
         </Link>{" "}
         &gt;{" "}
@@ -198,24 +198,24 @@ export default function PolicyDetailPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <CropSproutMascot className="h-6 w-6" />
+              <IconPolicy className="h-6 w-6" />
               <span className="font-mono text-sm font-bold text-slate-600 dark:text-slate-300">
                 Policy #{policy.policyId}
               </span>
               <StatusBadge code={status.code} label={status.label} size="lg" />
               {policy.optionId === 0 && (
-                <span className="rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[11px] font-bold text-purple-700 dark:text-purple-300 shadow-sm">
+                <span className="rounded-full bg-transparent px-2.5 py-0.5 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 shadow-sm">
                   DEMO (2 HOURS)
                 </span>
               )}
               {matchedOption && (
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-sm ${
+                  className={`px-0 py-0.5 text-[11px] font-bold shadow-sm ${
                     matchedOption.riskLabel === "Severe"
-                      ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                      ? "bg-transparent text-black dark:text-white"
                       : matchedOption.riskLabel === "Moderate"
-                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                      : "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"
+                      ? "bg-transparent text-black dark:text-white"
+                      : "bg-transparent text-neutral-700 dark:text-neutral-300"
                   }`}
                 >
                   {matchedOption.riskLabel}
@@ -233,13 +233,13 @@ export default function PolicyDetailPage() {
           </div>
 
           {/* Ownership Pill */}
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs sm:text-right shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs sm:text-right shadow-sm">
             <span className="text-slate-500 dark:text-slate-400">Policy Owner</span>
             <p className="font-mono font-bold text-slate-900 dark:text-white">
               {shortenAddress(policy.owner, 6)}
             </p>
             {isOwner ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1a5b55] dark:text-[#4ea399] mt-0.5">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-900 dark:text-neutral-300 mt-0.5">
                 &#10003; Connected Wallet (Owner)
               </span>
             ) : (
@@ -250,23 +250,23 @@ export default function PolicyDetailPage() {
 
         {/* ── Fixed Terms Metric Strip ─────────────────────────────────────── */}
         <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 dark:border-slate-800/60 pt-5 sm:grid-cols-4">
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Trigger Threshold</span>
-            <p className="mt-0.5 text-base font-bold text-cyan-600 dark:text-cyan-400 font-mono">
+            <p className="mt-0.5 text-base font-bold text-neutral-600 dark:text-neutral-400 font-mono">
               {formatRainfall(policy.thresholdMm)}
             </p>
             <p className="text-[10px] text-slate-500 font-mono">Fixed deficit trigger</p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Guaranteed Payout</span>
-            <p className="mt-0.5 text-base font-bold text-amber-600 dark:text-amber-400 font-mono">
+            <p className="mt-0.5 text-base font-bold text-black dark:text-white font-mono">
               {payoutFormatted}
             </p>
             <p className="text-[10px] text-slate-500 font-mono">Simulated test RTT</p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Duration</span>
             <p className="mt-0.5 text-base font-bold text-slate-900 dark:text-white font-mono">
               {formatDuration(durationSeconds)}
@@ -274,7 +274,7 @@ export default function PolicyDetailPage() {
             <p className="text-[10px] text-slate-500 font-mono">On-chain window</p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Farm Coordinates</span>
             <p className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-white">
               {latDeg}°, {lonDeg}°
@@ -286,7 +286,7 @@ export default function PolicyDetailPage() {
         </div>
 
         {/* Coverage Window Dates */}
-        <div className="mt-4 rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
+        <div className="mt-4 rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="font-semibold text-slate-500 dark:text-slate-400">Coverage Window:</span>{" "}
@@ -332,9 +332,9 @@ export default function PolicyDetailPage() {
           </div>
 
           {/* Explanatory Disclaimers */}
-          <div className="rounded-2xl bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200 space-y-2 shadow-sm">
-            <p className="font-bold text-amber-700 dark:text-amber-300">Test Environment Disclaimer (M3-NF07 / M3-E07)</p>
-            <p className="text-amber-700/80 dark:text-amber-200/80 leading-relaxed">
+          <div className="rounded-2xl bg-transparent p-4 text-xs text-black dark:text-white space-y-2 shadow-sm">
+            <p className="font-bold text-black dark:text-white">Test Environment Disclaimer (M3-NF07 / M3-E07)</p>
+            <p className="text-black dark:text-white leading-relaxed">
               RTT (Rainfall Test Tokens) are simulated tokens with no monetary value. No real funds,
               premiums, or operational indemnities are involved in this prototype.
             </p>
@@ -342,9 +342,9 @@ export default function PolicyDetailPage() {
 
           {/* Mock disclosure if active */}
           {(MOCK_MODE || !CONTRACT_ADDRESS) && (
-            <div className="rounded-2xl bg-purple-500/10 p-4 text-xs text-purple-800 dark:text-purple-200 shadow-sm">
-              <p className="font-bold text-purple-700 dark:text-purple-300">Simulated Contract Adapter Active</p>
-              <p className="mt-1 text-purple-700/80 dark:text-purple-200/80 leading-relaxed">
+            <div className="rounded-2xl bg-transparent p-4 text-xs text-neutral-800 dark:text-neutral-200 shadow-sm">
+              <p className="font-bold text-neutral-700 dark:text-neutral-300">Simulated Contract Adapter Active</p>
+              <p className="mt-1 text-neutral-700/80 dark:text-neutral-200/80 leading-relaxed">
                 Connected in mock mode. State updates and transactions are handled by the local mock contract
                 adapter in accordance with RPD Appendix A.3.
               </p>

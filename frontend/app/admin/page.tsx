@@ -29,9 +29,9 @@ export default function AdminPage() {
   if (!isAdmin) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center">
-        <div className="rounded-2xl bg-rose-500/15 p-8 max-w-md mx-auto shadow-xl">
-          <h1 className="text-2xl font-black text-rose-700 dark:text-rose-200 mb-2">Access Denied</h1>
-          <p className="text-rose-600 dark:text-rose-300 text-xs">
+        <div className="rounded-2xl bg-transparent p-8 max-w-md mx-auto shadow-xl">
+          <h1 className="text-2xl font-black text-black dark:text-white mb-2">Access Denied</h1>
+          <p className="text-black dark:text-white text-xs">
             This page is restricted to the configured admin address.
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function AdminPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 px-3 py-1 text-xs font-bold text-purple-700 dark:text-purple-300 shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-transparent px-3 py-1 text-xs font-bold text-neutral-700 dark:text-neutral-300 shadow-sm">
             Contract Operator Admin
           </span>
         </div>
@@ -56,7 +56,7 @@ export default function AdminPage() {
       <div className="floating-panel p-6 shadow-xl">
         <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
           Admin actions (mint, fund) will be implemented here. Until then, use
-          the equivalent <code className="font-mono bg-slate-100 dark:bg-slate-900 px-2 py-0.5 rounded text-xs text-amber-600 dark:text-amber-300 font-bold">cast</code> commands documented in the README.
+          the equivalent <code className="font-mono bg-white dark:bg-black px-2 py-0.5 rounded text-xs text-black dark:text-white font-bold">cast</code> commands documented in the README.
         </p>
       </div>
     </div>

@@ -2,76 +2,94 @@
 
 /**
  * Footer.tsx
- * AgriShield app footer with system heartbeat and InsurTech architecture telemetry.
- * Styled in borderless shadowy floating aesthetic supporting both Light (#FFFFFF) and Dark (#000000).
+ * Editorial 3-column monochrome footer:
+ * - Zero boxes, zero pill badges, zero awkward text wrapping.
+ * - Pure black text in light mode, pure white text in dark mode.
  */
 
 import React from "react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/utils/constants";
-import { CropSproutMascot } from "@/components/shared/CropIllustrations";
+import { Logo } from "@/components/brand/Logo";
+import ScrollReveal from "@/components/shared/ScrollReveal";
+
+const FOOTER_LINKS = [
+  { href: "/", label: "Home" },
+  { href: ROUTES.DASHBOARD, label: "Dashboard" },
+  { href: ROUTES.PROFILE, label: "Farm Profile" },
+  { href: ROUTES.CATALOGUE, label: "Catalogue" },
+  { href: ROUTES.HISTORY, label: "Audit History" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-transparent py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="floating-panel p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            
-            {/* Brand & Mission */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2.5">
-                <CropSproutMascot className="h-6 w-6" />
-                <span className="text-base font-light tracking-wide text-slate-900 dark:text-white">AgriShield</span>
-                <span className="rounded-full bg-[#1a5b55]/10 dark:bg-[#1a5b55]/30 px-2.5 py-0.5 text-[10px] font-medium text-[#1a5b55] dark:text-[#4ea399]">
-                  Parametric DApp
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+    <footer className="mt-auto bg-transparent text-black dark:text-white">
+      <div className="mx-auto max-w-6xl px-6 pt-16 pb-12">
+        <ScrollReveal>
+        <div className="border-t border-black/15 dark:border-white/15 pt-12">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_0.9fr_1.1fr]">
+            {/* Column 1: Brand & Mission */}
+            <div className="space-y-4">
+              <Link
+                href="/"
+                aria-label="AgriShield home"
+                className="inline-flex items-center text-black dark:text-white hover:opacity-80 transition-opacity"
+              >
+                <Logo markClass="h-7 w-7" wordClass="text-[20px]" />
+              </Link>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-black/50 dark:text-white/50">
+                Parametric Rainfall Protocol
+              </p>
+              <p className="max-w-sm text-xs font-light leading-6 text-black/65 dark:text-white/65">
                 Decentralized rainfall-deficit crop protection. Automated payouts executed solely via verified Chainlink CRE weather reports and on-chain smart contracts.
               </p>
             </div>
 
-            {/* System Telemetry Badges (Floating style, calm matte dots) */}
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-300">
-              <div className="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-[#0D1218] px-3 py-1.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
-                <span>Chainlink CRE: Online</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-[#0D1218] px-3 py-1.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-500" />
-                <span>Weather: ERA5 / Open-Meteo</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-[#0D1218] px-3 py-1.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                <span>Contract: Chain ID 31337</span>
-              </div>
-            </div>
-
-            {/* Footer links */}
-            <nav aria-label="Footer navigation" className="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
-              <Link href={ROUTES.DASHBOARD} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors focus:outline-none">
-                Dashboard
-              </Link>
-              <Link href={ROUTES.PROFILE} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors focus:outline-none">
-                Farm Profile
-              </Link>
-              <Link href={ROUTES.CATALOGUE} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors focus:outline-none">
-                Catalogue
-              </Link>
-              <Link href={ROUTES.HISTORY} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors focus:outline-none">
-                Audit History
-              </Link>
+            {/* Column 2: Navigation */}
+            <nav aria-label="Footer navigation" className="space-y-4">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
+                Navigation
+              </p>
+              <ul className="flex flex-col gap-2.5 text-xs font-light">
+                {FOOTER_LINKS.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="inline-block text-black/75 dark:text-white/75 hover:text-black dark:hover:text-white transition-colors underline-offset-4 hover:underline"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
-          </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 dark:text-slate-500 gap-2 font-mono">
-            <p>© 2026 AgriShield Parametric Protocol. Academic & Demonstration Sandbox.</p>
-            <p className="text-slate-500">
-              Parametric risk score reflects historical climatology and does not guarantee future rainfall.
-            </p>
+            {/* Column 3: Infrastructure */}
+            <div className="space-y-4">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
+                Infrastructure
+              </p>
+              <dl className="space-y-2.5 text-xs font-light">
+                <div className="flex items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-2.5">
+                  <dt className="text-black/50 dark:text-white/50">Oracle</dt>
+                  <dd className="inline-flex items-center gap-2 text-black dark:text-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" aria-hidden="true" />
+                    <span>Chainlink CRE · Online</span>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-2.5">
+                  <dt className="text-black/50 dark:text-white/50">Weather</dt>
+                  <dd className="text-black dark:text-white">ERA5 / Open-Meteo</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 pb-1">
+                  <dt className="text-black/50 dark:text-white/50">Contract</dt>
+                  <dd className="tabular-nums text-black dark:text-white">Chain ID 31337</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

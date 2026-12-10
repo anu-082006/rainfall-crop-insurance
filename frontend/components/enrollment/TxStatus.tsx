@@ -41,7 +41,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {/* 1. Submitting: Awaiting signature */}
       {tx.step === "submitting" && (
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shadow-sm">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-transparent text-neutral-600 dark:text-neutral-400 shadow-sm">
             <svg
               className="h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {/* 2. Pending: Broadcasted, waiting for block */}
       {tx.step === "pending" && (
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shadow-sm">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-transparent text-black dark:text-white shadow-sm">
             <svg
               className="h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +109,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             {tx.txHash && (
               <p className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
                 Tx Hash:{" "}
-                <span className="font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-lg">
+                <span className="font-bold text-black dark:text-white bg-transparent px-2 py-0.5 rounded-lg">
                   {shortenTxHash(tx.txHash)}
                 </span>
               </p>
@@ -122,7 +122,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {tx.step === "confirmed" && (
         <div className="space-y-4">
           <div className="flex items-start gap-3">
-            <div className="flex items-center justify-center text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0 mt-0.5">
+            <div className="flex items-center justify-center text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
               <svg
                 className="h-7 w-7"
                 fill="none"
@@ -141,15 +141,15 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Policy Enrolled Successfully!
               </h3>
-              <p className="mt-1 text-xs text-[#1a5b55] dark:text-[#4ea399] font-semibold">
+              <p className="mt-1 text-xs text-neutral-900 dark:text-neutral-300 font-semibold">
                 The smart contract has confirmed your policy enrollment.
               </p>
 
-              <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2 shadow-inner">
+              <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2 shadow-inner">
                 {tx.policyId !== undefined && (
                   <div>
                     <span className="text-slate-500 dark:text-slate-400">Policy ID:</span>{" "}
-                    <span className="font-mono font-black text-base text-[#1a5b55] dark:text-[#4ea399] ml-1">
+                    <span className="font-mono font-black text-base text-neutral-900 dark:text-neutral-300 ml-1">
                       #{tx.policyId}
                     </span>
                   </div>
@@ -177,14 +177,14 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             {tx.policyId !== undefined && (
               <Link
                 href={ROUTES.POLICY(tx.policyId)}
-                className="inline-flex flex-1 items-center justify-center rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-5 py-3 text-xs font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-5 py-3 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 View Policy #{tx.policyId} Details &rarr;
               </Link>
             )}
             <Link
               href={ROUTES.DASHBOARD}
-              className="inline-flex items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800 px-5 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="inline-flex items-center justify-center rounded-2xl bg-white dark:bg-black px-5 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white transition-colors"
             >
               Go to Dashboard
             </Link>
@@ -192,7 +192,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800 px-4 py-3 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center rounded-2xl bg-white dark:bg-black px-4 py-3 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white transition-colors cursor-pointer"
               >
                 Enroll Another
               </button>
@@ -208,8 +208,8 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             <div
               className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl ${
                 tx.error.isUserRejection
-                  ? "bg-slate-100 dark:bg-slate-800 text-slate-500"
-                  : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                  ? "bg-white dark:bg-black text-slate-500"
+                  : "bg-transparent text-black dark:text-white"
               }`}
             >
               {tx.error.isUserRejection ? (
@@ -245,14 +245,14 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             <div className="flex-1">
               <h3
                 className={`text-sm font-bold ${
-                  tx.error.isUserRejection ? "text-slate-700 dark:text-slate-200" : "text-rose-700 dark:text-rose-300"
+                  tx.error.isUserRejection ? "text-slate-700 dark:text-slate-200" : "text-black dark:text-white"
                 }`}
               >
                 {tx.error.title}
               </h3>
               <p
                 className={`mt-1 text-xs ${
-                  tx.error.isUserRejection ? "text-slate-500 dark:text-slate-400" : "text-rose-600 dark:text-rose-400"
+                  tx.error.isUserRejection ? "text-slate-500 dark:text-slate-400" : "text-black dark:text-white"
                 }`}
               >
                 {tx.error.message}
@@ -265,7 +265,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
               <button
                 type="button"
                 onClick={onReset}
-                className="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                className="rounded-xl bg-white dark:bg-black px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-white transition-colors cursor-pointer"
               >
                 Dismiss &amp; Try Again
               </button>

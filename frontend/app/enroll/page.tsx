@@ -35,7 +35,8 @@ import { ROUTES } from "@/lib/utils/constants";
 import StartDatePicker from "@/components/enrollment/StartDatePicker";
 import EnrollReview from "@/components/enrollment/EnrollReview";
 import TxStatus, { TxDetails } from "@/components/enrollment/TxStatus";
-import { CropTwinLeaves, CropSeedPacket } from "@/components/shared/CropIllustrations";
+import CustomSelect from "@/components/shared/CustomSelect";
+import { IconPolicy, IconEnroll } from "@/components/shared/Icons";
 
 function EnrollContent() {
   const searchParams = useSearchParams();
@@ -201,7 +202,7 @@ function EnrollContent() {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#1a5b55] border-t-transparent" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-neutral-500 border-t-transparent" />
           <p className="mt-4 text-sm font-mono text-slate-400">Loading policy terms from catalogue...</p>
         </div>
       </div>
@@ -209,98 +210,96 @@ function EnrollContent() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10 text-black dark:text-white">
       {/* Page Heading & Breadcrumb */}
-      <div>
-        <nav className="mb-2 text-xs font-mono text-slate-500">
-          <Link href={ROUTES.DASHBOARD} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+      <header className="space-y-4">
+        <nav className="text-xs text-black/55 dark:text-white/55">
+          <Link href={ROUTES.DASHBOARD} className="hover:text-black dark:hover:text-white transition-colors">
             Dashboard
           </Link>{" "}
-          &gt;{" "}
-          <Link href={ROUTES.CATALOGUE} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={ROUTES.CATALOGUE} className="hover:text-black dark:hover:text-white transition-colors">
             Catalogue
           </Link>{" "}
-          &gt; <span className="text-slate-700 dark:text-slate-300 font-semibold">Review &amp; Enroll</span>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-black dark:text-white">Review &amp; Enroll</span>
         </nav>
-        <div className="flex items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
-            <CropSeedPacket className="h-4 w-4" />
-            <span>Parametric Smart Contract Enrollment</span>
-          </span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-light text-slate-900 dark:text-white flex items-center gap-2.5">
-          <CropTwinLeaves className="h-8 w-8" />
+
+        <p className="inline-flex items-center gap-2 text-xs text-black/60 dark:text-white/60">
+          <IconPolicy className="h-4 w-4" />
+          <span>Parametric Smart Contract Enrollment</span>
+        </p>
+
+        <h1 className="text-4xl sm:text-5xl font-extralight tracking-[-0.03em] text-black dark:text-white flex items-center gap-3">
+          <IconEnroll className="h-8 w-8" />
           <span>Review &amp; Enroll Policy</span>
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm font-light text-black/65 dark:text-white/65">
           Configure coverage start time, review terms and confirm your smart contract policy.
         </p>
-      </div>
+      </header>
 
       {/* Option Selector Dropdown */}
-      <div className="floating-panel p-5 shadow-xl">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-black/15 dark:border-white/15 pt-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <label htmlFor="option-select" className="text-xs font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399]">
+            <label htmlFor="option-select" className="text-[11px] uppercase tracking-[0.14em] text-black/60 dark:text-white/60">
               Select Catalogue Option
             </label>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-black/55 dark:text-white/55 mt-1">
               Choose from the 13 fixed contract options (Option 0 Demo or Options 1–12 Seasonal)
             </p>
           </div>
-          <select
+          <CustomSelect
             id="option-select"
-            value={selectedOptionId ?? ""}
+            value={selectedOptionId !== null ? String(selectedOptionId) : ""}
             disabled={tx.step === "submitting" || tx.step === "pending"}
-            onChange={(e) => {
-              setSelectedOptionId(Number(e.target.value));
+            onChange={(val) => {
+              setSelectedOptionId(Number(val));
               setTx({ step: "idle" });
             }}
-            className="rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white shadow-inner focus:outline-none focus:ring-2 focus:ring-[#1a5b55]/50 border-none cursor-pointer"
-          >
-            {catalogue.map((opt) => (
-              <option key={opt.optionId} value={opt.optionId} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
-                {opt.isDemo ? "[DEMO 2H] " : `[${opt.riskLabel.toUpperCase()}] `}
-                Option #{opt.optionId} &mdash; Trigger: {opt.triggerMm} mm | Payout: {opt.payoutRtt} RTT
-              </option>
-            ))}
-          </select>
+            className="w-full sm:w-[380px]"
+            options={catalogue.map((opt) => ({
+              value: String(opt.optionId),
+              label: `${opt.isDemo ? "[DEMO 2H] " : `[${opt.riskLabel.toUpperCase()}] `}Option #${opt.optionId} — ${opt.triggerMm} mm | ${opt.payoutRtt} RTT`,
+            }))}
+          />
         </div>
       </div>
 
       {!selectedOption ? (
-        <div className="rounded-2xl bg-rose-500/15 p-8 text-center text-rose-700 dark:text-rose-300 shadow-xl">
-          <p className="font-bold text-base text-rose-700 dark:text-rose-200">Invalid Policy Option</p>
-          <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+        <div className="border-t border-black/15 dark:border-white/15 py-12 text-center">
+          <p className="text-xl font-extralight text-black dark:text-white">Invalid Policy Option</p>
+          <p className="mt-2 text-xs text-black/65 dark:text-white/65">
             The requested policy option ID was not found in the smart contract catalogue.
           </p>
           <Link
             href={ROUTES.CATALOGUE}
-            className="mt-4 inline-block rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 transition-colors"
+            className="mt-5 inline-block bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 text-xs font-medium hover:opacity-85 transition-opacity"
           >
             Browse Catalogue &rarr;
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 border-t border-black/15 dark:border-white/15 pt-8">
           {/* Left Column: Step 1 - Start Date Configuration */}
-          <div className="space-y-6 lg:col-span-6">
-            <div className="floating-panel p-6 shadow-xl">
-              <div className="border-b border-slate-100 dark:border-slate-800/60 pb-3.5">
-                <span className="inline-block rounded-full bg-cyan-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 shadow-sm">
+          <div className="space-y-8 lg:col-span-6">
+            <div>
+              <div className="border-b border-black/10 dark:border-white/10 pb-4">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-black/55 dark:text-white/55">
                   Step 1 of 2
-                </span>
-                <h2 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
+                </p>
+                <h2 className="mt-1 text-2xl font-extralight text-black dark:text-white">
                   Select Coverage Start Date
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-black/60 dark:text-white/60">
                   {selectedOption.isDemo
                     ? "Option 0 requires a full-hour start time strictly in the future."
                     : "Standard seasonal policies start at 00:00:00 UTC on whole-day boundaries."}
                 </p>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <StartDatePicker
                   isDemo={selectedOption.isDemo}
                   value={startTime}
@@ -314,36 +313,36 @@ function EnrollContent() {
               </div>
             </div>
 
-            {/* Profile Check Card */}
-            <div className="floating-card p-5 shadow-lg">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {/* Profile Check */}
+            <div className="border-t border-black/10 dark:border-white/10 pt-6">
+              <h3 className="text-[11px] uppercase tracking-[0.14em] text-black/55 dark:text-white/55">
                 Farmer Profile Status
               </h3>
               {profile ? (
-                <div className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                <div className="mt-3 text-xs text-black/70 dark:text-white/70 space-y-1">
                   <p>
-                    <span className="font-semibold text-slate-500 dark:text-slate-400">Farm Location:</span>{" "}
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">{profile.latitude.toFixed(4)}°, {profile.longitude.toFixed(4)}°</span>
+                    Farm Location:{" "}
+                    <span className="font-medium tabular-nums text-black dark:text-white">{profile.latitude.toFixed(4)}°, {profile.longitude.toFixed(4)}°</span>
                   </p>
-                  <p className="mt-1">
-                    <span className="font-semibold text-slate-500 dark:text-slate-400">Crop:</span>{" "}
-                    <span className="capitalize text-slate-900 dark:text-white font-bold">{profile.crop}</span>{" "}
-                    <span className="text-slate-500 font-mono">(Sown: {profile.sowingDate})</span>
+                  <p>
+                    Crop:{" "}
+                    <span className="capitalize font-medium text-black dark:text-white">{profile.crop}</span>{" "}
+                    <span className="text-black/55 dark:text-white/55 tabular-nums">(Sown: {profile.sowingDate})</span>
                   </p>
-                  <p className="mt-2 text-[#1a5b55] dark:text-[#4ea399] font-bold flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+                  <p className="pt-2 text-black dark:text-white font-medium flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" />
                     Profile is ready for on-chain submission
                   </p>
                 </div>
               ) : (
-                <div className="mt-2 text-xs text-amber-700 dark:text-amber-300">
-                  <p className="font-bold">Profile missing for connected wallet.</p>
-                  <p className="mt-0.5 text-amber-700/80 dark:text-amber-200/80">
+                <div className="mt-3 text-xs text-black/75 dark:text-white/75">
+                  <p className="font-medium text-black dark:text-white">Profile missing for connected wallet.</p>
+                  <p className="mt-1 text-black/60 dark:text-white/60">
                     Please configure your farm coordinates and crop before enrolling.
                   </p>
                   <Link
                     href={ROUTES.PROFILE}
-                    className="mt-2.5 inline-block font-bold text-[#1a5b55] dark:text-[#4ea399] hover:underline"
+                    className="mt-3 inline-block border-b border-black dark:border-white pb-0.5 font-medium text-black dark:text-white hover:opacity-75"
                   >
                     Go to Profile Setup &rarr;
                   </Link>
@@ -357,20 +356,20 @@ function EnrollContent() {
 
           {/* Right Column: Step 2 - Review Summary & Confirm */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="floating-panel p-6 shadow-xl">
-              <div className="border-b border-slate-100 dark:border-slate-800/60 pb-3.5">
-                <span className="inline-block rounded-full bg-[#1a5b55]/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
+            <div>
+              <div className="border-b border-black/10 dark:border-white/10 pb-4">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-black/55 dark:text-white/55">
                   Step 2 of 2
-                </span>
-                <h2 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
+                </p>
+                <h2 className="mt-1 text-2xl font-extralight text-black dark:text-white">
                   Enrollment Review &amp; Confirmation
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-black/60 dark:text-white/60">
                   Verify terms, coverage window preview, and submit transaction to the smart contract.
                 </p>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <EnrollReview
                   option={selectedOption}
                   startTime={startTime}
@@ -397,7 +396,7 @@ export default function EnrollPage() {
       fallback={
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="text-center">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#1a5b55] border-t-transparent" />
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-neutral-500 border-t-transparent" />
             <p className="mt-4 text-sm font-mono text-slate-400">Loading enrollment review...</p>
           </div>
         </div>

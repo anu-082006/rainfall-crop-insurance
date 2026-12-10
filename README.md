@@ -67,7 +67,7 @@ Smallholder agriculture remains acutely vulnerable to climate variability, rainf
 | **UI Library** | [React](https://react.dev/) | `19.1.0` | Declarative UI state management and hooks |
 | **Type Safety** | [TypeScript](https://www.typescriptlang.org/) | `5.x` | Strict end-to-end static typing across all modules |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `v4` | Borderless floating elevation, soft diffuse shadows, dual Light/Dark modes |
-| **Design System** | Pure Dark (`#000000`) & Light (`#FFFFFF`) | Custom | Brand Green `#1a5b55` accents, borderless floating panels & zero harsh outlines |
+| **Design System** | Pure Dark (`#000000`) & Light (`#FFFFFF`) | Custom | Neutral monochrome black/white palette, borderless floating panels & zero harsh outlines |
 | **Typography** | [Google Fonts Montserrat](https://fonts.google.com/specimen/Montserrat) | Variable (`100..700`) | Clean, modern thin typography (`font-weight: 300`) enforced universally |
 | **Vector Artwork** | Custom SVG Illustrations | Native React | Friendly seedling mascot (`CropSproutMascot`) and derived leaf variants (`CropLeaf`, `CropTwinLeaves`) |
 | **Blockchain Client** | [Ethers.js](https://docs.ethers.org/v6/) | `6.13.4` | Direct JSON-RPC and EIP-1193 MetaMask communication (No Wagmi/Viem) |
@@ -106,7 +106,8 @@ Rainfall_Crop_Insurance/
 ├── frontend/                         # Member 3: Next.js 15 Web3 DApp
 │   ├── app/                          # App Router pages
 │   │   ├── layout.tsx                # Root layout with WalletProvider, ThemeProvider & global navigation
-│   │   ├── page.tsx                  # Dashboard: bento grid, settlement pipeline, wallet hub, active policies
+│   │   ├── page.tsx                  # Landing Page (/): hero, rain canvas, isometric art, season chart, cover table
+│   │   ├── dashboard/page.tsx        # Dashboard (/dashboard): bento grid, settlement pipeline, wallet hub, active policies
 │   │   ├── catalogue/page.tsx        # Catalogue: AI recommendations & 13 policy options
 │   │   ├── enroll/page.tsx           # Enrollment: start date picker, preview, & on-chain enroll
 │   │   ├── policies/[id]/page.tsx    # Policy Detail: 11-field struct, oracle report, & claim button
@@ -115,12 +116,14 @@ Rainfall_Crop_Insurance/
 │   │   └── admin/page.tsx            # Admin Panel: restricted contract pool funding controls
 │   ├── components/                   # Modular React UI components
 │   │   ├── ai/                       # AiRecommendationPanel component
+│   │   ├── brand/                    # Logo component
 │   │   ├── catalogue/                # OptionCard, CatalogueTable components
 │   │   ├── enrollment/               # StartDatePicker, EnrollReview, TxStatus components
 │   │   ├── history/                  # HistoryTable component with event log parsing
+│   │   ├── landing/                  # Hero, RainCanvas, IsoArt, SeasonChart, CoverTable components
 │   │   ├── layout/                   # Navbar (wallet button, RTT balance, light/dark toggle), Footer
 │   │   ├── policies/                 # PolicyCard, ClaimButton, RainfallReportCard, ResultCard
-│   │   ├── shared/                   # CropIllustrations (seedling, leaves, sheaf, shields), StatusBadge, ErrorNotice
+│   │   ├── shared/                   # Icons, CropIllustrations, StatusBadge, ErrorNotice
 │   │   └── wallet/                   # NetworkBanner, WalletButton components
 │   ├── lib/                          # Application logic, adapters, & helpers
 │   │   ├── theme/                    # themeContext.tsx (Light #FFFFFF / Dark #000000 state provider)
@@ -598,7 +601,7 @@ python -m pytest tests/ -v
 | **AI Backend** | FastAPI Recommendation API (`/recommend`) | **Complete** | Verified via `pytest` (9 tests) & live curl check |
 | **AI Backend** | Production ML Model Serving | **Complete** | Verified loading `random_forest` (v`1.0-production`) |
 | **Frontend** | MetaMask EIP-1193 Direct Extension Popup | **Complete** | Verified immediate browser extension trigger without external tab redirects |
-| **Frontend** | Design System & Dark / Light Theming | **Complete** | Pure Black (`#000000`), Pure White (`#FFFFFF`), `#1a5b55` accents, and borderless floating elevation |
+| **Frontend** | Design System & Dark / Light Theming | **Complete** | Pure Black (`#000000`), Pure White (`#FFFFFF`), neutral monochrome accents, and borderless floating elevation |
 | **Frontend** | Custom Crop & Leaf Vector Illustrations | **Complete** | Seedling mascot (`CropSproutMascot`) and derived leaf variants (`CropLeaf`, `CropTwinLeaves`) |
 | **Frontend** | Farmer Profile Management | **Complete** | Verified with localStorage wallet-specific keying |
 | **Frontend** | Live Catalogue & AI Recommendation Display | **Complete** | Verified reading on-chain terms from Anvil |
