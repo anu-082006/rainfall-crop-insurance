@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`dark ${montserrat.variable}`} suppressHydrationWarning>
-      <body className={`${montserrat.className} antialiased flex min-h-screen flex-col bg-white dark:bg-[#000000] text-slate-900 dark:text-slate-100 relative selection:bg-neutral-500/20 selection:text-neutral-900 dark:selection:text-neutral-300`}>
+      <body className={`${montserrat.className} antialiased flex min-h-screen flex-col bg-white dark:bg-[#000000] text-black dark:text-white relative selection:bg-neutral-500/20 selection:text-black dark:selection:text-white`}>
         <ThemeProvider>
           {/* Subtle Background Pattern (Clean, No Glowing Ambient Spotlight Blobs) */}
           <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden>

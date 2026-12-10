@@ -80,14 +80,14 @@ export default function EnrollReview({
               Selected Policy Option #{option.optionId}
             </h3>
             <span
-              className={`rounded-full px-3 py-0.5 text-xs font-bold shadow-sm ${
+              className={`px-0 py-0.5 text-xs font-bold shadow-sm ${
                 option.isDemo
-                  ? "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300"
+                  ? "bg-transparent text-neutral-700 dark:text-neutral-300"
                   : option.riskLabel === "Severe"
-                  ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                  ? "bg-transparent text-black dark:text-white"
                   : option.riskLabel === "Moderate"
-                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                  : "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300"
+                  ? "bg-transparent text-black dark:text-white"
+                  : "bg-transparent text-neutral-700 dark:text-neutral-300"
               }`}
             >
               {option.riskLabel}
@@ -102,28 +102,28 @@ export default function EnrollReview({
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Duration</span>
             <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white font-mono">
               {formatDuration(option.durationSeconds)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trigger Threshold</span>
             <p className="mt-0.5 text-sm font-bold text-neutral-600 dark:text-neutral-400 font-mono">
               {formatRainfall(option.triggerMm)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Guaranteed Payout</span>
-            <p className="mt-0.5 text-sm font-bold text-amber-600 dark:text-amber-400 font-mono">
+            <p className="mt-0.5 text-sm font-bold text-black dark:text-white font-mono">
               {formatRtt(option.payoutRtt.toString(), 0)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Premium Cost</span>
             <p className="mt-0.5 text-sm font-extrabold text-neutral-900 dark:text-neutral-300">0 RTT (Free)</p>
           </div>
@@ -143,7 +143,7 @@ export default function EnrollReview({
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Start Time</span>
             {startTime > 0 ? (
               <div className="mt-1">
@@ -155,11 +155,11 @@ export default function EnrollReview({
                 </p>
               </div>
             ) : (
-              <p className="mt-1 text-xs text-rose-500 font-medium">Please select a start date above</p>
+              <p className="mt-1 text-xs text-black font-medium">Please select a start date above</p>
             )}
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Preview End Time (Start + Duration)
             </span>
@@ -178,9 +178,9 @@ export default function EnrollReview({
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-neutral-500/10 p-3.5 text-xs text-neutral-800 dark:text-neutral-200">
+        <div className="mt-4 rounded-2xl bg-transparent p-3.5 text-xs text-neutral-800 dark:text-neutral-200">
           <strong className="text-neutral-700 dark:text-neutral-300">Smart Contract Execution Notice:</strong> The on-chain end time is computed as{" "}
-          <code className="font-mono font-bold text-neutral-800 dark:text-neutral-200 bg-neutral-500/15 px-1.5 py-0.5 rounded">startTime + durationSeconds</code>. Rainfall oracle
+          <code className="font-mono font-bold text-neutral-800 dark:text-neutral-200 bg-transparent px-1.5 py-0.5 rounded">startTime + durationSeconds</code>. Rainfall oracle
           reports are submitted only after this coverage window ends.
         </div>
       </div>
@@ -199,7 +199,7 @@ export default function EnrollReview({
 
         {profile ? (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Latitude</span>
               <p className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-white">
                 {profile.latitude.toFixed(6)}°
@@ -207,7 +207,7 @@ export default function EnrollReview({
               <span className="text-[10px] text-slate-500 font-mono">({latE6} E6)</span>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Longitude</span>
               <p className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-white">
                 {profile.longitude.toFixed(6)}°
@@ -215,25 +215,25 @@ export default function EnrollReview({
               <span className="text-[10px] text-slate-500 font-mono">({lonE6} E6)</span>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Insured Crop</span>
               <p className="mt-0.5 text-xs font-bold capitalize text-slate-900 dark:text-white">{profile.crop}</p>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-3.5 shadow-sm">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sowing Date</span>
               <p className="mt-0.5 text-xs font-bold font-mono text-slate-900 dark:text-white">{profile.sowingDate}</p>
             </div>
           </div>
         ) : (
-          <div className="mt-4 rounded-2xl bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200">
-            <p className="font-bold text-amber-700 dark:text-amber-300">No Farmer Profile Saved</p>
-            <p className="mt-1 text-amber-700/80 dark:text-amber-200/80">
+          <div className="mt-4 rounded-2xl bg-transparent p-4 text-xs text-black dark:text-white">
+            <p className="font-bold text-black dark:text-white">No Farmer Profile Saved</p>
+            <p className="mt-1 text-black dark:text-white">
               You must save your farm coordinates and crop before enrolling in a policy.
             </p>
             <Link
               href={ROUTES.PROFILE}
-              className="mt-3 inline-block rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-all shadow-md shadow-amber-500/20"
+              className="mt-3 inline-block rounded-xl bg-transparent px-4 py-2 text-xs font-bold text-slate-950 hover:bg-transparent transition-all shadow-md "
             >
               Complete Profile Now &rarr;
             </Link>
@@ -243,7 +243,7 @@ export default function EnrollReview({
 
       {/* 4. Option 0 Demo Notice */}
       {option.isDemo && (
-        <div className="rounded-2xl bg-neutral-500/10 p-4 text-xs text-neutral-800 dark:text-neutral-200 shadow-sm">
+        <div className="rounded-2xl bg-transparent p-4 text-xs text-neutral-800 dark:text-neutral-200 shadow-sm">
           <p className="font-bold text-neutral-700 dark:text-neutral-300">Demo Mode Policy (Option 0)</p>
           <p className="mt-1 text-neutral-700/80 dark:text-neutral-200/80 leading-relaxed">
             Option 0 is a 2-hour demonstration policy designed for testing oracle reports and
@@ -255,14 +255,14 @@ export default function EnrollReview({
 
       {/* 5. Mandatory Disclaimers (M3-E07) & Mock Status */}
       <div className="space-y-3">
-        <div className="rounded-2xl bg-amber-500/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200 leading-relaxed shadow-sm">
-          <strong className="text-amber-700 dark:text-amber-300">Mandatory Disclosure (M3-E07):</strong> RTT (Rainfall Test Tokens) are simulated
+        <div className="rounded-2xl bg-transparent px-4 py-3 text-xs text-black dark:text-white leading-relaxed shadow-sm">
+          <strong className="text-black dark:text-white">Mandatory Disclosure (M3-E07):</strong> RTT (Rainfall Test Tokens) are simulated
           test tokens with no real financial value. No premium is charged to enroll in AgriShield
           policies.
         </div>
 
         {(MOCK_MODE || !CONTRACT_ADDRESS) && (
-          <div className="rounded-2xl bg-neutral-500/10 px-4 py-3 text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed shadow-sm">
+          <div className="rounded-2xl bg-transparent px-4 py-3 text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed shadow-sm">
             <strong className="text-neutral-700 dark:text-neutral-300">Mock Mode Active:</strong> No live Member 1 smart contract is currently configured.
             This enrollment transaction will be executed via the in-browser mock contract adapter.
           </div>
@@ -272,25 +272,25 @@ export default function EnrollReview({
       {/* 6. Action & Guard Error Notices (M3-E06) */}
       <div className="pt-2">
         {!walletConnected && (
-          <p className="mb-3 text-center text-xs font-semibold text-rose-500">
+          <p className="mb-3 text-center text-xs font-semibold text-black">
             Please connect your MetaMask wallet using the button in the top navigation to enroll.
           </p>
         )}
 
         {walletConnected && isWrongNetwork && (
-          <p className="mb-3 text-center text-xs font-semibold text-rose-500">
+          <p className="mb-3 text-center text-xs font-semibold text-black">
             Wrong network detected. Please switch your wallet to Localhost Hardhat (Chain ID 31337).
           </p>
         )}
 
         {walletConnected && !isWrongNetwork && !profile && (
-          <p className="mb-3 text-center text-xs font-semibold text-amber-500">
+          <p className="mb-3 text-center text-xs font-semibold text-black">
             Profile required: Save your farm coordinates before submitting an enrollment.
           </p>
         )}
 
         {walletConnected && !isWrongNetwork && profile && !isValidStartTime && (
-          <p className="mb-3 text-center text-xs font-semibold text-rose-500">
+          <p className="mb-3 text-center text-xs font-semibold text-black">
             Please select a valid future start date aligned to the contract rules above.
           </p>
         )}

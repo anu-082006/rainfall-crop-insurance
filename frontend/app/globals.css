@@ -268,20 +268,56 @@ div:has(> button[data-nextjs-dev-tools-button]) {
   pointer-events: none !important;
 }
 
-/* ── Flat line theme (matches the landing page): hairline borders, square corners, no shadows ── */
-.floating-panel, .glass-panel, .floating-card, .glass-card {
+/* ── Editorial borderless monochrome theme: no enclosing boxes, no pill clutter, pure black/white text ── */
+.floating-panel,
+.glass-panel,
+.floating-card,
+.glass-card {
   background: transparent !important;
-  border: 1px solid rgba(10, 10, 10, 0.18) !important;
+  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.dark .floating-panel, .dark .glass-panel, .dark .floating-card, .dark .glass-card {
-  border-color: rgba(255, 255, 255, 0.18) !important;
+.floating-card:hover,
+.glass-card:hover {
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
-.floating-card:hover, .glass-card:hover { transform: none !important; border-color: currentColor !important; }
-.floating-pill { border-radius: 0 !important; background: transparent !important; border: 1px solid currentColor !important; font-weight: 400 !important; }
-.floating-navbar { box-shadow: none !important; border-bottom: 1px solid rgba(128, 128, 128, 0.2) !important; }
-main :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) { border-radius: 0 !important; }
-main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) { box-shadow: none !important; }
-main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl):is([class*="bg-slate-50"], [class*="bg-white"], [class*="0D1218"], [class*="080B0F"]) { border: 1px solid rgba(128, 128, 128, 0.25); }
-main h1, main h2, main h3 { font-weight: 300 !important; letter-spacing: -0.02em; }
+.floating-pill {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  font-weight: 400 !important;
+}
+.floating-navbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.dark .floating-navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Remove rounded & square boxes across app pages while keeping form inputs crisp */
+main :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) {
+  border-radius: 0 !important;
+}
+main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  box-shadow: none !important;
+}
+main h1,
+main h2,
+main h3 {
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Enforce pure monochrome text: black in light mode, white in dark mode */
+:root {
+  --foreground: #000000;
+}
+.dark {
+  --foreground: #FFFFFF;
+}

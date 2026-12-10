@@ -126,7 +126,7 @@ export default function DashboardPage() {
           <p className="mt-6 max-w-lg text-sm font-light leading-6 text-neutral-600 dark:text-neutral-300">
             No loss adjuster. Verified rainfall is reported on-chain and the contract pays when the total falls below your trigger.
           </p>
-          <ol className="mt-8 grid grid-cols-2 gap-px border border-black/20 bg-black/20 dark:border-white/20 dark:bg-white/20 sm:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {[
               [OracleArt, "1", "Weather data", "ERA5 archive"],
               [LedgerArt, "2", "Chainlink CRE", "Consensus report"],
@@ -135,11 +135,11 @@ export default function DashboardPage() {
             ].map(([Art, n, t, d]) => {
               const A = Art as React.ComponentType<{ tone?: Tone; className?: string }>;
               return (
-                <li key={n as string} className="bg-white p-3 dark:bg-black">
+                <li key={n as string} className="pt-3 border-t border-black/15 dark:border-white/15">
                   <Dual Art={A} />
-                  <p className="mt-2 text-[11px] text-neutral-500 dark:text-neutral-400">{n as string}</p>
-                  <p className="text-sm font-light">{t as string}</p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">{d as string}</p>
+                  <p className="mt-2 text-[11px] text-black/55 dark:text-white/55">{n as string}</p>
+                  <p className="text-sm font-light text-black dark:text-white">{t as string}</p>
+                  <p className="text-xs text-black/55 dark:text-white/55">{d as string}</p>
                 </li>
               );
             })}
@@ -182,7 +182,7 @@ export default function DashboardPage() {
               {policies.map((policy) => <PolicyCard key={policy.policyId} policy={policy} />)}
             </div>
           ) : (
-            <div className="grid items-center gap-8 border border-black/20 p-8 dark:border-white/20 md:grid-cols-2 md:p-12">
+            <div className="grid items-center gap-8 py-6 md:grid-cols-2">
               <div>
                 <h3 className="text-2xl font-extralight tracking-[-0.02em]">No policies yet</h3>
                 <p className="mt-4 max-w-sm text-sm font-light leading-6 text-neutral-600 dark:text-neutral-300">

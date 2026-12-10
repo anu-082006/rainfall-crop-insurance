@@ -32,21 +32,21 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
       return {
         type: "below" as const,
         label: "Below Trigger (Eligible)",
-        badgeStyle: "bg-neutral-500/15 text-neutral-900 dark:text-neutral-300 shadow-xs",
+        badgeStyle: "bg-transparent text-neutral-900 dark:text-neutral-300 shadow-xs",
         message: `Observed rainfall (${rainfallMm} mm) is strictly below the ${thresholdMm} mm trigger threshold.`,
       };
     } else if (rainfallMm === thresholdMm) {
       return {
         type: "equal" as const,
         label: "Equal to Trigger (Not Eligible)",
-        badgeStyle: "bg-amber-500/15 text-amber-700 dark:text-amber-300 shadow-sm",
+        badgeStyle: "bg-transparent text-black dark:text-white shadow-sm",
         message: `Observed rainfall (${rainfallMm} mm) equals the ${thresholdMm} mm trigger. Per contract terms, equal counts as not below.`,
       };
     } else {
       return {
         type: "above" as const,
         label: "Above Trigger (Not Eligible)",
-        badgeStyle: "bg-rose-500/15 text-rose-700 dark:text-rose-300 shadow-sm",
+        badgeStyle: "bg-transparent text-black dark:text-white shadow-sm",
         message: `Observed rainfall (${rainfallMm} mm) exceeds the ${thresholdMm} mm trigger threshold.`,
       };
     }
@@ -67,7 +67,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
         </div>
 
         {/* Provenance Tag (M3-R07) */}
-        <div className="inline-flex items-center gap-1.5 self-start rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300 shadow-xs">
+        <div className="inline-flex items-center gap-1.5 self-start rounded-full bg-transparent px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300 shadow-xs">
           <span className="h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
           <span>Source: {dataSource}</span>
         </div>
@@ -78,7 +78,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
         <div className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {/* Observed Rainfall */}
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Observed Rainfall
               </span>
@@ -89,7 +89,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
             </div>
 
             {/* Trigger Threshold */}
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Trigger Threshold
               </span>
@@ -114,7 +114,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
           </div>
 
           {/* Detailed explanation */}
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
             <strong className="text-slate-900 dark:text-white">Analysis:</strong> {comparison.message}
           </div>
         </div>
@@ -122,19 +122,19 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
         /* Case 2: No Report Received (M3-R02 - NEVER display 0 mm) */
         <div className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl bg-amber-500/10 p-4 shadow-sm">
-              <span className="text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
+            <div className="rounded-2xl bg-transparent p-4 shadow-sm">
+              <span className="text-xs font-semibold text-black dark:text-white uppercase tracking-wider">
                 Reported Rainfall
               </span>
-              <p className="mt-1 text-base font-extrabold text-amber-800 dark:text-amber-200 font-mono">
+              <p className="mt-1 text-base font-extrabold text-black dark:text-white font-mono">
                 &mdash; Pending Oracle Report &mdash;
               </p>
-              <p className="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-1">
+              <p className="text-[11px] text-black dark:text-white mt-1">
                 * Rainfall is never displayed as zero while awaiting verification.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 shadow-sm">
+            <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 shadow-sm">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Trigger Threshold
               </span>
@@ -145,7 +145,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
             </div>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs text-slate-600 dark:text-slate-400 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs text-slate-600 dark:text-slate-400 shadow-sm">
             <strong className="text-slate-900 dark:text-white">Current Stage:</strong> {status.description}
           </div>
         </div>

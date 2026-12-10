@@ -89,34 +89,33 @@ export default function CataloguePage() {
   }, [aiRecommendation]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12 text-black dark:text-white">
       {/* Page Title & Context Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300 shadow-xs">
-              <IconCatalogue className="h-4 w-4" />
-              <span>On-Chain Catalogue &bull; 13 Options</span>
-            </span>
-            <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
-              Zero Premium (RTT)
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900 dark:text-white">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+        <div className="space-y-3">
+          <p className="inline-flex items-center gap-2 text-xs text-black/60 dark:text-white/60">
+            <IconCatalogue className="h-4 w-4" />
+            <span>On-Chain Catalogue</span>
+            <span className="opacity-35">·</span>
+            <span>13 Options</span>
+            <span className="opacity-35">·</span>
+            <span>Zero Premium (RTT)</span>
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-extralight tracking-[-0.03em] text-black dark:text-white">
             Policy Catalogue
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm font-light text-black/65 dark:text-white/65 max-w-2xl leading-relaxed">
             Choose from 13 fixed parametric crop insurance options. Coverage triggers and payouts are predetermined by the smart contract.
           </p>
         </div>
 
         {profile && (
-          <div className="floating-card px-4 py-3 rounded-2xl text-xs flex items-center gap-3 self-start sm:self-auto shadow-md">
-            <IconFarm className="h-6 w-6" />
+          <div className="text-xs flex items-center gap-3 self-start sm:self-auto">
+            <IconFarm className="h-5 w-5 text-black dark:text-white" />
             <div>
-              <p className="text-slate-500 dark:text-slate-400">Insured Farm Profile</p>
-              <p className="text-slate-900 dark:text-white font-mono font-bold">
-                {profile.crop.toUpperCase()} &bull; {profile.latitude.toFixed(2)}°N, {profile.longitude.toFixed(2)}°E
+              <p className="text-black/55 dark:text-white/55">Insured Farm Profile</p>
+              <p className="text-black dark:text-white font-medium">
+                {profile.crop.toUpperCase()} &middot; {profile.latitude.toFixed(2)}°N, {profile.longitude.toFixed(2)}°E
               </p>
             </div>
           </div>
@@ -125,21 +124,21 @@ export default function CataloguePage() {
 
       {/* Profile Prompt Banner (if profile missing) */}
       {!profile && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 floating-panel p-5 text-amber-800 dark:text-amber-200 shadow-xl bg-amber-500/10">
-          <div className="flex items-center gap-3">
-            <IconFarm className="h-8 w-8 flex-shrink-0" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-black/15 dark:border-white/15 pt-8">
+          <div className="flex items-start gap-4">
+            <IconFarm className="h-6 w-6 flex-shrink-0 text-black dark:text-white mt-0.5" />
             <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-amber-100">
+              <p className="text-base font-light text-black dark:text-white">
                 Farmer profile not configured
               </p>
-              <p className="text-xs text-slate-600 dark:text-amber-300/80 mt-0.5">
+              <p className="text-xs text-black/65 dark:text-white/65 mt-1 leading-relaxed">
                 Set up your coordinates and crop to unlock calibrated AI risk advisory and deficit probabilities.
               </p>
             </div>
           </div>
           <Link
             href={ROUTES.PROFILE}
-            className="flex-shrink-0 rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-5 py-2.5 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer"
+            className="flex-shrink-0 inline-block bg-black dark:bg-white text-white dark:text-black hover:opacity-85 px-6 py-3 text-xs font-medium tracking-wide transition-opacity cursor-pointer"
           >
             Set Up Profile &rarr;
           </Link>

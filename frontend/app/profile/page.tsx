@@ -2,9 +2,8 @@
 
 /**
  * app/profile/page.tsx
- *
  * Screen 1: Farmer Profile (M3-PR01 to M3-PR04).
- * Upgraded to InsurTech dark theme with Geist typography and glowing status indicators.
+ * Editorial borderless monochrome layout: pure black text in light mode, pure white in dark mode.
  */
 
 import React from "react";
@@ -15,32 +14,34 @@ import { IconFarm } from "@/components/shared/Icons";
 
 export default function ProfilePage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-10 text-black dark:text-white">
       {/* Page Header & Breadcrumb */}
-      <div>
-        <nav className="mb-2 text-xs font-mono text-slate-500">
-          <Link href={ROUTES.DASHBOARD} className="hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors">
+      <header className="space-y-4">
+        <nav className="text-xs text-black/55 dark:text-white/55">
+          <Link href={ROUTES.DASHBOARD} className="hover:text-black dark:hover:text-white transition-colors">
             Dashboard
           </Link>{" "}
-          &gt;{" "}
-          <span className="font-semibold text-slate-700 dark:text-slate-300">Farmer Profile</span>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-black dark:text-white">Farmer Profile</span>
         </nav>
-        <div className="flex items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300">
-            <IconFarm className="h-4 w-4" />
-            <span>AI Calibration &amp; Farm Context</span>
-          </span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-slate-900 dark:text-white">
+
+        <p className="inline-flex items-center gap-2 text-xs tracking-wide text-black/60 dark:text-white/60">
+          <IconFarm className="h-4 w-4" />
+          <span>AI Calibration &amp; Farm Context</span>
+        </p>
+
+        <h1 className="text-4xl sm:text-5xl font-extralight tracking-[-0.03em] text-black dark:text-white">
           Farmer Profile
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm font-light text-black/65 dark:text-white/65 max-w-2xl leading-relaxed">
           Configure your farm location coordinates, primary crop, and sowing date to enable calibrated AI risk advisory recommendations.
         </p>
-      </div>
+      </header>
 
-      {/* Main Profile Form Card */}
-      <ProfileForm />
+      {/* Main Profile Form */}
+      <div className="border-t border-black/15 dark:border-white/15 pt-8">
+        <ProfileForm />
+      </div>
     </div>
   );
 }

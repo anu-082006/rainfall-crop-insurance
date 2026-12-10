@@ -45,7 +45,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
       <div className="mt-5 space-y-4">
         {/* Outcome 1: Claimed */}
         {status.code === "CLAIMED" && (
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <IconPayout className="h-8 w-8 flex-shrink-0" />
               <div>
@@ -60,7 +60,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
             <div className="mt-4 rounded-2xl bg-white dark:bg-[#070A0F] p-4 shadow-inner">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-500 dark:text-slate-400">Total Payout Transferred:</span>
-                <span className="font-mono text-base font-extrabold text-amber-600 dark:text-amber-400">{payoutFormatted}</span>
+                <span className="font-mono text-base font-extrabold text-black dark:text-white">{payoutFormatted}</span>
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
 
         {/* Outcome 2: Eligible (Ready to claim) */}
         {status.code === "ELIGIBLE" && (
-          <div className="rounded-2xl bg-neutral-500/10 p-5 shadow-md">
+          <div className="rounded-2xl bg-transparent p-5 shadow-md">
             <div className="flex items-center gap-3">
               <IconPayout className="h-8 w-8 flex-shrink-0" />
               <div>
@@ -84,7 +84,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
             <div className="mt-4 rounded-2xl bg-white dark:bg-[#070A0F] p-4 shadow-sm">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-600 dark:text-slate-300 font-medium">Claimable Payout:</span>
-                <span className="font-mono text-xl font-black text-amber-600 dark:text-amber-400">
+                <span className="font-mono text-xl font-black text-black dark:text-white">
                   {payoutFormatted}
                 </span>
               </div>
@@ -98,11 +98,11 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
 
         {/* Outcome 3: Not Eligible */}
         {status.code === "NOT_ELIGIBLE" && (
-          <div className="rounded-2xl bg-rose-500/10 p-5 shadow-sm">
+          <div className="rounded-2xl bg-transparent p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <IconRain className="h-8 w-8 flex-shrink-0" />
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-black dark:text-white">
                   Contract Verdict
                 </span>
                 <h4 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -129,7 +129,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
         {(status.code === "SCHEDULED" ||
           status.code === "ACTIVE" ||
           status.code === "AWAITING_REPORT") && (
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-5 shadow-sm">
+          <div className="rounded-2xl bg-transparent dark:bg-[#0D1218] p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <IconClock className="h-8 w-8 flex-shrink-0" />
               <div>
@@ -145,7 +145,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
             <div className="mt-4 rounded-2xl bg-white dark:bg-[#070A0F] p-4 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
               <div className="flex justify-between items-center">
                 <span className="text-slate-500 dark:text-slate-400">Maximum Potential Payout:</span>
-                <span className="font-mono font-extrabold text-amber-600 dark:text-amber-400">{payoutFormatted}</span>
+                <span className="font-mono font-extrabold text-black dark:text-white">{payoutFormatted}</span>
               </div>
               <p className="mt-2 text-[11px] text-slate-500">
                 Eligibility will be computed on-chain once the coverage window concludes and the oracle report
@@ -156,7 +156,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
         )}
 
         {/* Mandatory Architectural Disclosure */}
-        <div className="rounded-2xl bg-neutral-500/10 p-4 text-xs text-neutral-800 dark:text-neutral-200">
+        <div className="rounded-2xl bg-transparent p-4 text-xs text-neutral-800 dark:text-neutral-200">
           <strong className="text-neutral-700 dark:text-neutral-300">Smart Contract Authority:</strong> Payout eligibility is determined solely by the smart
           contract comparing recorded oracle precipitation against the fixed trigger. AI models are strictly
           advisory and have no role or authority in determining claim eligibility.

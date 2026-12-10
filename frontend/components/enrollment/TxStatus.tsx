@@ -41,7 +41,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {/* 1. Submitting: Awaiting signature */}
       {tx.step === "submitting" && (
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-neutral-500/15 text-neutral-600 dark:text-neutral-400 shadow-sm">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-transparent text-neutral-600 dark:text-neutral-400 shadow-sm">
             <svg
               className="h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {/* 2. Pending: Broadcasted, waiting for block */}
       {tx.step === "pending" && (
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shadow-sm">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-transparent text-black dark:text-white shadow-sm">
             <svg
               className="h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +109,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             {tx.txHash && (
               <p className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
                 Tx Hash:{" "}
-                <span className="font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-lg">
+                <span className="font-bold text-black dark:text-white bg-transparent px-2 py-0.5 rounded-lg">
                   {shortenTxHash(tx.txHash)}
                 </span>
               </p>
@@ -145,7 +145,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
                 The smart contract has confirmed your policy enrollment.
               </p>
 
-              <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2 shadow-inner">
+              <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-transparent dark:bg-[#0D1218] p-4 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2 shadow-inner">
                 {tx.policyId !== undefined && (
                   <div>
                     <span className="text-slate-500 dark:text-slate-400">Policy ID:</span>{" "}
@@ -209,7 +209,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
               className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl ${
                 tx.error.isUserRejection
                   ? "bg-slate-100 dark:bg-slate-800 text-slate-500"
-                  : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                  : "bg-transparent text-black dark:text-white"
               }`}
             >
               {tx.error.isUserRejection ? (
@@ -245,14 +245,14 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             <div className="flex-1">
               <h3
                 className={`text-sm font-bold ${
-                  tx.error.isUserRejection ? "text-slate-700 dark:text-slate-200" : "text-rose-700 dark:text-rose-300"
+                  tx.error.isUserRejection ? "text-slate-700 dark:text-slate-200" : "text-black dark:text-white"
                 }`}
               >
                 {tx.error.title}
               </h3>
               <p
                 className={`mt-1 text-xs ${
-                  tx.error.isUserRejection ? "text-slate-500 dark:text-slate-400" : "text-rose-600 dark:text-rose-400"
+                  tx.error.isUserRejection ? "text-slate-500 dark:text-slate-400" : "text-black dark:text-white"
                 }`}
               >
                 {tx.error.message}

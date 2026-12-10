@@ -114,7 +114,7 @@ export default function StartDatePicker({
     <div className="space-y-4">
       {/* AI Pre-fill Notification (M3-E08) */}
       {aiSuggestedDate && (
-        <div className="flex items-center justify-between rounded-2xl bg-neutral-500/15 px-4 py-3 text-xs text-neutral-900 dark:text-neutral-300 shadow-xs">
+        <div className="flex items-center justify-between rounded-2xl bg-transparent px-4 py-3 text-xs text-neutral-900 dark:text-neutral-300 shadow-xs">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
             <span>
@@ -141,7 +141,7 @@ export default function StartDatePicker({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor={dateInputId} className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Start Date (UTC) <span className="text-rose-500">*</span>
+                Start Date (UTC) <span className="text-black">*</span>
               </label>
               <input
                 id={dateInputId}
@@ -156,7 +156,7 @@ export default function StartDatePicker({
 
             <div>
               <label htmlFor={hourSelectId} className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Start Hour (UTC, Full Hour) <span className="text-rose-500">*</span>
+                Start Hour (UTC, Full Hour) <span className="text-black">*</span>
               </label>
               <select
                 id={hourSelectId}
@@ -182,7 +182,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setNextHour}
-              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-transparent px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
             >
               Next Full Hour
             </button>
@@ -190,7 +190,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={() => onChange(getNextFullHourUnix() + 3600 * 2)}
-              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-transparent px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
             >
               +2 Hours
             </button>
@@ -206,7 +206,7 @@ export default function StartDatePicker({
         <div className="space-y-3">
           <div>
             <label htmlFor={dateInputId} className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Coverage Start Date (00:00:00 UTC) <span className="text-rose-500">*</span>
+              Coverage Start Date (00:00:00 UTC) <span className="text-black">*</span>
             </label>
             <input
               id={dateInputId}
@@ -225,7 +225,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setTomorrowUtc}
-              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-transparent px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             >
               Tomorrow (00:00 UTC)
             </button>
@@ -233,7 +233,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setNextMondayUtc}
-              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-transparent px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             >
               Next Monday (00:00 UTC)
             </button>
@@ -252,7 +252,7 @@ export default function StartDatePicker({
           className={`rounded-2xl p-4 text-xs shadow-md transition-all ${
             validation.isValid
               ? "bg-slate-100 dark:bg-[#0D1218] text-slate-700 dark:text-slate-300"
-              : "bg-rose-500/10 text-rose-700 dark:text-rose-300"
+              : "bg-transparent text-black dark:text-white"
           }`}
         >
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
@@ -265,7 +265,7 @@ export default function StartDatePicker({
             </div>
           </div>
           {!validation.isValid && validation.error && (
-            <p className="mt-1.5 font-bold text-rose-600 dark:text-rose-400">{validation.error}</p>
+            <p className="mt-1.5 font-bold text-black dark:text-white">{validation.error}</p>
           )}
         </div>
       )}

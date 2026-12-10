@@ -132,7 +132,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
         <div className="overflow-hidden floating-panel shadow-xl">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800/60 text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-black/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+              <thead className="bg-transparent dark:bg-black/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">
                     Event Type
@@ -163,28 +163,28 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                   let eventLabel: string = evt.eventName;
 
                   if (evt.eventType === "ENROLLMENT") {
-                    badgeClass = "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300";
+                    badgeClass = "bg-transparent text-neutral-700 dark:text-neutral-300";
                     eventLabel = "Policy Enrolled";
                   } else if (evt.eventType === "REPORT") {
-                    badgeClass = "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300";
+                    badgeClass = "bg-transparent text-neutral-700 dark:text-neutral-300";
                     eventLabel = "Oracle Report";
                   } else if (evt.eventType === "CLAIM") {
-                    badgeClass = "bg-neutral-500/15 text-neutral-900 dark:text-neutral-300";
+                    badgeClass = "bg-transparent text-neutral-900 dark:text-neutral-300";
                     eventLabel = "Claim Paid";
                   }
 
                   return (
-                    <tr key={evt.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                    <tr key={evt.id} className="hover:bg-transparent dark:hover:bg-slate-800/30 transition-colors">
                       {/* Event Type Badge */}
                       <td className="whitespace-nowrap px-4 py-3.5 font-medium">
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm ${badgeClass}`}
+                            className={`inline-flex items-center px-0 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm ${badgeClass}`}
                           >
                             {eventLabel}
                           </span>
                           {evt.isMock && (
-                            <span className="rounded bg-neutral-500/15 px-1.5 py-0.5 text-[9px] font-bold text-neutral-700 dark:text-neutral-300">
+                            <span className="rounded bg-transparent px-1.5 py-0.5 text-[9px] font-bold text-neutral-700 dark:text-neutral-300">
                               MOCK
                             </span>
                           )}
@@ -213,7 +213,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                               <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Precipitation: {evt.details.rainfallMm} mm</span>
                             )}
                             {evt.details.amountRtt && (
-                              <span className="font-bold text-amber-600 dark:text-amber-400">
+                              <span className="font-bold text-black dark:text-white">
                                 Payout: {evt.details.amountRtt} RTT
                               </span>
                             )}
