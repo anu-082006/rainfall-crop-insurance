@@ -67,9 +67,9 @@ Smallholder agriculture remains acutely vulnerable to climate variability, rainf
 | **UI Library** | [React](https://react.dev/) | `19.1.0` | Declarative UI state management and hooks |
 | **Type Safety** | [TypeScript](https://www.typescriptlang.org/) | `5.x` | Strict end-to-end static typing across all modules |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `v4` | Borderless floating elevation, soft diffuse shadows, dual Light/Dark modes |
-| **Design System** | Pure Dark (`#000000`) & Light (`#FFFFFF`) | Custom | Neutral monochrome black/white palette, borderless floating panels & zero harsh outlines |
-| **Typography** | [Google Fonts Montserrat](https://fonts.google.com/specimen/Montserrat) | Variable (`100..700`) | Clean, modern thin typography (`font-weight: 300`) enforced universally |
-| **Vector Artwork** | Custom SVG Illustrations | Native React | Friendly seedling mascot (`CropSproutMascot`) and derived leaf variants (`CropLeaf`, `CropTwinLeaves`) |
+| **Design System** | Pure Dark (`#000000`) & Light (`#FFFFFF`) | Custom | Editorial monochrome black/white palette, borderless hairline layout, sliding nav underline, scroll-reveal animations |
+| **Typography** | [Google Fonts Montserrat](https://fonts.google.com/specimen/Montserrat) | Variable (`100..700`) | Clean thin typography (`font-weight: 200–300`) with lowercase `agrishield` wordmark (leaf + raindrop accents) |
+| **Vector Artwork** | Custom SVG & Isometric Line Art | Native React | Isometric landing/dashboard illustrations (`IsoArt`), monochrome icons (`Icons`), and rain gauge shield mark (`Logo`) |
 | **Blockchain Client** | [Ethers.js](https://docs.ethers.org/v6/) | `6.13.4` | Direct JSON-RPC and EIP-1193 MetaMask communication (No Wagmi/Viem) |
 | **Smart Contracts** | [Solidity](https://soliditylang.org/) | `0.8.24` | EVM parametric policy logic and ERC-20 token implementation |
 | **Contract Libraries** | [OpenZeppelin Contracts](https://openzeppelin.com/contracts/) | `v5.0.0` | Standard ERC-20 implementation, access control, and math libraries |
@@ -121,9 +121,9 @@ Rainfall_Crop_Insurance/
 │   │   ├── enrollment/               # StartDatePicker, EnrollReview, TxStatus components
 │   │   ├── history/                  # HistoryTable component with event log parsing
 │   │   ├── landing/                  # Hero, RainCanvas, IsoArt, SeasonChart, CoverTable components
-│   │   ├── layout/                   # Navbar (wallet button, RTT balance, light/dark toggle), Footer
+│   │   ├── layout/                   # Navbar (Home/Dashboard/Profile/Catalogue/History sliding underline, theme toggle, wallet), 3-col Footer
 │   │   ├── policies/                 # PolicyCard, ClaimButton, RainfallReportCard, ResultCard
-│   │   ├── shared/                   # Icons, CropIllustrations, StatusBadge, ErrorNotice
+│   │   ├── shared/                   # Icons, CustomSelect, ScrollReveal, StatusBadge, ErrorNotice, MockDataBanner
 │   │   └── wallet/                   # NetworkBanner, WalletButton components
 │   ├── lib/                          # Application logic, adapters, & helpers
 │   │   ├── theme/                    # themeContext.tsx (Light #FFFFFF / Dark #000000 state provider)
@@ -195,7 +195,7 @@ Ensure the following runtimes and tools are installed before launching the platf
 
 ## 5. Cloning the Repository
 
-Clone the project repository and check out the integration branch:
+Clone the project repository (`main` contains the latest complete, integrated build):
 
 ```bash
 # Clone the repository
@@ -203,9 +203,6 @@ git clone https://github.com/anu-082006/rainfall-crop-insurance.git
 
 # Enter the project directory
 cd rainfall-crop-insurance
-
-# Checkout the AgriShield integration branch
-git checkout agri-shield-integration
 ```
 
 ---
@@ -480,15 +477,20 @@ sequenceDiagram
     UI->>Token: Refresh balance -> Farmer balance increases!
 ```
 
-### Detailed Screen-by-Screen Flow:
-1. **Wallet Connection (`/`):** Connect MetaMask. Truncated address and `Anvil Local` network badge appear in top navbar.
-2. **Farmer Profile (`/profile`):** Enter Farm Latitude (`16.31`), Longitude (`80.44`), Crop (`Groundnut`), and Sowing Date (`2026-06-15`). Saved per wallet address in browser storage.
-3. **AI Policy Recommendation (`/catalogue`):** Queries FastAPI `/recommend`. Evaluates deficit risks for crop growth stages. Recommends the optimal option with full rationale. Option 0 (Demo) is marked non-applicable for seasonal agriculture.
-4. **Catalogue Review (`/catalogue`):** Displays all 13 on-chain options with fixed terms: Trigger (mm), Duration (days/hours), Payout (RTT), and Risk Tier.
-5. **Review & Enroll (`/enroll`):** Pre-fills AI-suggested date, enforcing whole-day UTC alignment (Options 1–12) or full-hour alignment (Option 0). Displays calculated end-time preview. Submits on-chain `contract.enroll()`.
-6. **Policy Details (`/policies/[id]`):** Fetches the 11-field Solidity struct. Displays dynamic policy status badge (`SCHEDULED`, `ACTIVE`, `COVERAGE_ENDED`, `ELIGIBLE`, `NOT_ELIGIBLE`, or `CLAIMED`).
-7. **Settlement & Claim (`/policies/[id]`):** When verified rainfall is strictly below trigger threshold, the green **Claim Payout** button activates. Clicking it executes `contract.claim()`, transferring RTT tokens to the farmer.
-8. **Transaction Ledger (`/history`):** Real-time audit log of all on-chain events (`PolicyCreated`, `RainfallReportAccepted`, `ClaimPaid`) filtered to the connected wallet.
+### How to Use the Application (Step-by-Step Guide):
+
+> **Quick Preview Tip:** Want to explore the UI and live AI recommendations without running a local blockchain? Start only **Terminal 2 (FastAPI)** and **Terminal 3 (Frontend)** with `NEXT_PUBLIC_MOCK_MODE=true` in `frontend/.env.local` (or `$env:NEXT_PUBLIC_MOCK_MODE="true"; bun run dev` in PowerShell).
+
+1. **Landing Page (`/`):** Explore the monochrome hero with live rain animation, seasonal rainfall threshold chart, isometric settlement flow, and 13-option overview. Toggle **Light / Dark Mode** using the sun/moon icon in the top-right navbar, then click **Open dashboard** (or **Dashboard** in the navbar).
+2. **Wallet Connection (`/dashboard`):** Click **Connect Wallet** to open MetaMask (configured to `Anvil Local`, Chain ID `31337`). Your shortened address (`0xf39f...2266`), network name, and live `RTT` token balance appear in the navbar and Wallet Hub.
+3. **Farmer Profile (`/profile`):** Click **My Profile**. Either pick a one-click **Quick Preset** (e.g., Anantapur, Bellary) or enter Farm Latitude (`16.31`), Longitude (`80.44`), Crop (`Groundnut`), and Sowing Date (`2026-06-15`), then click **Save Profile**. Profiles are persisted locally per wallet address.
+4. **AI Policy Recommendation (`/catalogue` — Section `01 / AI Advisory`):** Queries FastAPI `/recommend` using your saved profile and all 13 contract options. Displays the **Top Recommendation** with estimated shortfall probability, trigger threshold, payout, suggested start date, and an expandable **Compare All Options** view.
+5. **Catalogue Review (`/catalogue` — Section `02 / On-Chain Catalogue`):** Browse all 13 immutable contract options with **Risk Tier** (`All`, `Demo`, `Severe`, `Moderate`, `Mild`) and **Duration** (`2 hours` to `120 days`) filters. Click **Select Recommended Option & Pre-fill Date →** or select any option card.
+6. **Review & Enroll (`/enroll`):**
+   - **Step 1:** Confirm or adjust the future start date (Options `1–12` align to `00:00:00 UTC` whole days; Option `0` Demo aligns to exact full UTC hours).
+   - **Step 2:** Review the 2×2 fixed terms grid, computed end-time preview, and farm profile, then click **Confirm & Enroll** and approve the transaction in MetaMask.
+7. **Policy Details & Claim (`/policies/[id]`):** Open any enrolled policy from **Dashboard → Policies** or by clicking **`Policy #<id> →`** in **History**. Track its live status (`SCHEDULED` → `ACTIVE` → `AWAITING_REPORT` → `ELIGIBLE` / `NOT_ELIGIBLE` → `CLAIMED`) and inspect the **Oracle Rainfall Report**. Once verified rainfall is strictly below the trigger, click **Claim Payout** to execute `contract.claim()` and transfer `RTT` tokens to your wallet.
+8. **Transaction Ledger (`/history`):** Filterable audit trail (`All Events`, `Enrollments`, `Oracle Reports`, `Claims Settled`) with search by Policy ID / Tx hash, direct links to each policy detail page, and one-click hash copy.
 
 ---
 
@@ -601,8 +603,8 @@ python -m pytest tests/ -v
 | **AI Backend** | FastAPI Recommendation API (`/recommend`) | **Complete** | Verified via `pytest` (9 tests) & live curl check |
 | **AI Backend** | Production ML Model Serving | **Complete** | Verified loading `random_forest` (v`1.0-production`) |
 | **Frontend** | MetaMask EIP-1193 Direct Extension Popup | **Complete** | Verified immediate browser extension trigger without external tab redirects |
-| **Frontend** | Design System & Dark / Light Theming | **Complete** | Pure Black (`#000000`), Pure White (`#FFFFFF`), neutral monochrome accents, and borderless floating elevation |
-| **Frontend** | Custom Crop & Leaf Vector Illustrations | **Complete** | Seedling mascot (`CropSproutMascot`) and derived leaf variants (`CropLeaf`, `CropTwinLeaves`) |
+| **Frontend** | Design System & Dark / Light Theming | **Complete** | Pure Black (`#000000`), Pure White (`#FFFFFF`), editorial monochrome layout, custom dropdowns, sliding nav underline, scroll-reveal animations |
+| **Frontend** | Landing Page & Isometric Artwork | **Complete** | Interactive rain canvas, seasonal chart, isometric illustrations (`IsoArt`), lowercase Montserrat `agrishield` logo with leaf & raindrop |
 | **Frontend** | Farmer Profile Management | **Complete** | Verified with localStorage wallet-specific keying |
 | **Frontend** | Live Catalogue & AI Recommendation Display | **Complete** | Verified reading on-chain terms from Anvil |
 | **Frontend** | On-Chain Policy Enrollment Submission | **Complete** | Verified with Ethers v6 signer transaction submission |
@@ -626,7 +628,8 @@ python -m pytest tests/ -v
 
 ### 15.2 Git Branching Workflow
 To maintain clean separation of concerns and protect existing contributions:
-- `main`: Protected production-ready branch containing baseline contracts and configuration.
+- `main`: **Production-ready default branch** containing the fully integrated contracts, ML model, FastAPI backend, monochrome UI redesign, and documentation.
 - `feature/policy-catalogue`: Member 1 contract iteration branch.
 - `cre-part-one`: Member 2 machine learning and Chainlink CRE workflow branch.
-- `agri-shield-integration`: **Current submission branch** uniting Member 1's contracts, Member 2's ML model, and Member 3's frontend, backend, and documentation into a fully verified system.
+- `agri-shield-integration`: Integration branch uniting all modules (merged into `main`).
+- `ui/black-white-redesign`: Monochrome editorial UI redesign branch (merged via PR #5 into `agri-shield-integration` and `main`).
