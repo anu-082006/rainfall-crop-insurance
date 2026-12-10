@@ -11,6 +11,7 @@ import React from "react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/utils/constants";
 import { Logo } from "@/components/brand/Logo";
+import ScrollReveal from "@/components/shared/ScrollReveal";
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
@@ -24,6 +25,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto bg-transparent text-black dark:text-white">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-12">
+        <ScrollReveal>
         <div className="border-t border-black/15 dark:border-white/15 pt-12">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_0.9fr_1.1fr]">
             {/* Column 1: Brand & Mission */}
@@ -93,6 +95,7 @@ export default function Footer() {
             <p>Parametric risk score reflects historical climatology and does not guarantee future rainfall.</p>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </footer>
   );
