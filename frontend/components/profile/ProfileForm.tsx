@@ -10,10 +10,13 @@
  * - Browser localStorage persistence keyed strictly to wallet address
  * - Live field validation
  * - Clear explanation that profile data feeds AI only, not contract terms
+ *
+ * Upgraded to InsurTech Bento Grid dark theme with Geist typography and glowing accents.
  */
 
 import React, { useEffect, useState } from "react";
 import { useWallet } from "@/lib/wallet/walletContext";
+import CustomSelect from "@/components/shared/CustomSelect";
 import {
   clearProfile,
   FarmerProfile,
@@ -139,19 +142,19 @@ export default function ProfileForm() {
   // Wallet Guard
   if (status !== "connected" || !address) {
     return (
-      <div className="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+      <div className="py-12 text-center text-black dark:text-white">
+        <div className="mx-auto mb-4 flex items-center justify-center text-black dark:text-white">
+          <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
           </svg>
         </div>
-        <h2 className="text-xl font-bold text-gray-800">Connect Wallet to Manage Profile</h2>
-        <p className="mt-2 text-sm text-gray-500 max-w-md mx-auto">
-          Your farmer profile is stored in your local browser and keyed specifically to your MetaMask account address.
+        <h2 className="text-2xl font-extralight text-black dark:text-white">Connect Wallet to Manage Profile</h2>
+        <p className="mt-2 text-sm text-black/65 dark:text-white/65 max-w-md mx-auto">
+          Your farmer profile is stored securely in your local browser and keyed specifically to your MetaMask account address.
         </p>
         <button
           onClick={connect}
-          className="mt-6 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
+          className="mt-6 bg-black dark:bg-white hover:opacity-85 px-6 py-3 text-xs font-medium text-white dark:text-black transition-opacity cursor-pointer"
         >
           Connect MetaMask Wallet
         </button>
@@ -160,97 +163,84 @@ export default function ProfileForm() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* ── M3-PR04: Architectural Notice ──────────────────────────── */}
-      <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-sm text-blue-900">
-        <div className="flex gap-3">
-          <svg className="h-5 w-5 flex-shrink-0 text-blue-600 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-          </svg>
-          <div>
-            <p className="font-semibold text-blue-950">Off-Chain Profile &amp; AI Scope</p>
-            <p className="mt-0.5 text-blue-800 text-xs sm:text-sm">
-              Your profile data is stored entirely in local browser storage and is never uploaded to a database.
-              This information feeds the <strong>AI recommendation service</strong> only. The policy coordinates
-              recorded on-chain for oracle verification are chosen when you submit your enrollment.
-            </p>
-          </div>
-        </div>
+    <div className="space-y-8 text-black dark:text-white">
+      {/* ── M3-PR04: Architectural Notice (borderless editorial callout) ── */}
+      <div className="border-l-2 border-black/30 dark:border-white/30 pl-4 text-xs sm:text-sm text-black/70 dark:text-white/70">
+        <p className="font-medium text-black dark:text-white">Off-Chain Profile &amp; AI Scope</p>
+        <p className="mt-1 leading-relaxed">
+          Your profile data is stored entirely in local browser storage and is never uploaded to a centralized database.
+          This information feeds the <strong className="font-medium text-black dark:text-white">AI recommendation service</strong> only. The policy coordinates
+          recorded on-chain for oracle verification are chosen when you submit your enrollment.
+        </p>
       </div>
 
       {/* ── Status Feedback Banner ─────────────────────────────────── */}
       {statusMessage && (
-        <div
-          className={`rounded-lg p-4 text-sm font-medium ${
-            statusMessage.variant === "success"
-              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-              : "bg-red-50 text-red-800 border border-red-200"
-          }`}
-        >
+        <div className="border-l-2 border-black dark:border-white pl-4 py-1 text-sm text-black dark:text-white">
           {statusMessage.text}
         </div>
       )}
 
-      {/* ── View Mode: Active Profile Summary Card ──────────────────── */}
+      {/* ── View Mode: Active Profile Summary ──────────────────────── */}
       {profile && !isEditing ? (
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 gap-3">
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b border-black/15 dark:border-white/15 gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Active Profile Saved
-              </span>
-              <p className="mt-1 text-xs text-gray-400">
-                Keyed to wallet: <span className="font-mono text-gray-600">{profile.walletAddress}</span>
+              <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-black dark:text-white">
+                <span className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white" />
+                <span>Active Profile Saved</span>
+              </p>
+              <p className="mt-1 text-xs text-black/60 dark:text-white/60 tabular-nums">
+                Keyed to wallet: <span className="text-black dark:text-white font-medium">{profile.walletAddress}</span>
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-6 text-xs">
               <button
                 onClick={() => setIsEditing(true)}
-                className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition"
+                className="border-b border-black/40 dark:border-white/40 pb-0.5 font-medium text-black dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
               >
                 Edit Profile
               </button>
               <button
                 onClick={handleClear}
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 transition"
+                className="text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
               >
                 Clear Profile
               </button>
             </div>
           </div>
 
-          <div className="grid gap-4 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg bg-gray-50 p-3">
-              <p className="text-xs font-medium uppercase text-gray-400">Crop Type</p>
-              <p className="mt-1 text-base font-bold capitalize text-gray-800">{profile.crop}</p>
+          <div className="grid gap-6 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-black/55 dark:text-white/55">Crop Type</p>
+              <p className="mt-1 text-xl font-light capitalize text-black dark:text-white">{profile.crop}</p>
             </div>
-            <div className="rounded-lg bg-gray-50 p-3">
-              <p className="text-xs font-medium uppercase text-gray-400">Sowing Date</p>
-              <p className="mt-1 text-base font-bold text-gray-800">{profile.sowingDate}</p>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-black/55 dark:text-white/55">Sowing Date</p>
+              <p className="mt-1 text-xl font-light tabular-nums text-black dark:text-white">{profile.sowingDate}</p>
             </div>
-            <div className="rounded-lg bg-gray-50 p-3">
-              <p className="text-xs font-medium uppercase text-gray-400">Latitude</p>
-              <p className="mt-1 font-mono text-base font-bold text-gray-800">{profile.latitude.toFixed(4)}° N</p>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-black/55 dark:text-white/55">Latitude</p>
+              <p className="mt-1 text-xl font-light tabular-nums text-black dark:text-white">{profile.latitude.toFixed(4)}° N</p>
             </div>
-            <div className="rounded-lg bg-gray-50 p-3">
-              <p className="text-xs font-medium uppercase text-gray-400">Longitude</p>
-              <p className="mt-1 font-mono text-base font-bold text-gray-800">{profile.longitude.toFixed(4)}° E</p>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-black/55 dark:text-white/55">Longitude</p>
+              <p className="mt-1 text-xl font-light tabular-nums text-black dark:text-white">{profile.longitude.toFixed(4)}° E</p>
             </div>
           </div>
         </div>
       ) : (
-        /* ── Edit / Create Form ─────────────────────────────────────── */
-        <form onSubmit={handleSave} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-            <h2 className="text-lg font-bold text-gray-800">
+        /* ── Edit / Create Form (borderless, bottom-underlined inputs) ── */
+        <form onSubmit={handleSave} className="space-y-8">
+          <div className="flex items-center justify-between pb-4 border-b border-black/15 dark:border-white/15">
+            <h2 className="text-2xl font-extralight text-black dark:text-white">
               {profile ? "Edit Farmer Profile" : "Create Farmer Profile"}
             </h2>
             {profile && (
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="text-xs font-medium text-gray-500 hover:text-gray-700 underline"
+                className="text-xs text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
@@ -259,10 +249,10 @@ export default function ProfileForm() {
 
           {/* Quick presets */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-2">
+            <label className="block text-[11px] uppercase tracking-[0.14em] text-black/55 dark:text-white/55 mb-3">
               Quick Presets (Coordinates for Demo)
             </label>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
               {PRESET_LOCATIONS.map((preset) => (
                 <button
                   key={preset.name}
@@ -271,7 +261,7 @@ export default function ProfileForm() {
                     setLatInput(preset.lat.toString());
                     setLngInput(preset.lng.toString());
                   }}
-                  className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs text-gray-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition"
+                  className="border-b border-black/25 dark:border-white/25 pb-0.5 text-xs text-black/75 dark:text-white/75 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
                   {preset.name}
                 </button>
@@ -279,11 +269,11 @@ export default function ProfileForm() {
             </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             {/* Latitude */}
             <div>
-              <label htmlFor="latitude" className="block text-sm font-semibold text-gray-700">
-                Farm Latitude (degrees) <span className="text-red-500">*</span>
+              <label htmlFor="latitude" className="block text-[11px] uppercase tracking-[0.14em] text-black/70 dark:text-white/70">
+                Farm Latitude (degrees) *
               </label>
               <input
                 id="latitude"
@@ -292,22 +282,18 @@ export default function ProfileForm() {
                 value={latInput}
                 onChange={(e) => setLatInput(e.target.value)}
                 placeholder="e.g. 14.6819"
-                className={`mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition focus:ring-2 ${
-                  fieldErrors.latitude
-                    ? "border-red-300 focus:border-red-500 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-blue-100"
-                }`}
+                className="mt-2 w-full border-b border-black/30 dark:border-white/30 bg-transparent px-0 py-2 text-sm tabular-nums text-black dark:text-white outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               {fieldErrors.latitude && (
-                <p className="mt-1 text-xs text-red-500">{fieldErrors.latitude}</p>
+                <p className="mt-1.5 text-xs text-black dark:text-white font-medium">{fieldErrors.latitude}</p>
               )}
-              <p className="mt-1 text-xs text-gray-400">Valid range: -90.0 to +90.0</p>
+              <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">Valid range: -90.0 to +90.0</p>
             </div>
 
             {/* Longitude */}
             <div>
-              <label htmlFor="longitude" className="block text-sm font-semibold text-gray-700">
-                Farm Longitude (degrees) <span className="text-red-500">*</span>
+              <label htmlFor="longitude" className="block text-[11px] uppercase tracking-[0.14em] text-black/70 dark:text-white/70">
+                Farm Longitude (degrees) *
               </label>
               <input
                 id="longitude"
@@ -316,81 +302,65 @@ export default function ProfileForm() {
                 value={lngInput}
                 onChange={(e) => setLngInput(e.target.value)}
                 placeholder="e.g. 77.6006"
-                className={`mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition focus:ring-2 ${
-                  fieldErrors.longitude
-                    ? "border-red-300 focus:border-red-500 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-blue-100"
-                }`}
+                className="mt-2 w-full border-b border-black/30 dark:border-white/30 bg-transparent px-0 py-2 text-sm tabular-nums text-black dark:text-white outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               {fieldErrors.longitude && (
-                <p className="mt-1 text-xs text-red-500">{fieldErrors.longitude}</p>
+                <p className="mt-1.5 text-xs text-black dark:text-white font-medium">{fieldErrors.longitude}</p>
               )}
-              <p className="mt-1 text-xs text-gray-400">Valid range: -180.0 to +180.0</p>
+              <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">Valid range: -180.0 to +180.0</p>
             </div>
 
             {/* Crop selection */}
             <div>
-              <label htmlFor="crop" className="block text-sm font-semibold text-gray-700">
-                Crop Type <span className="text-red-500">*</span>
+              <label htmlFor="crop" className="block text-[11px] uppercase tracking-[0.14em] text-black/70 dark:text-white/70">
+                Crop Type *
               </label>
-              <select
+              <CustomSelect
                 id="crop"
                 value={cropInput}
-                onChange={(e) => setCropInput(e.target.value)}
-                className={`mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm capitalize outline-none transition focus:ring-2 ${
-                  fieldErrors.crop
-                    ? "border-red-300 focus:border-red-500 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-blue-100"
-                }`}
-              >
-                {SUPPORTED_CROPS.map((c) => (
-                  <option key={c} value={c} className="capitalize">
-                    {c}
-                  </option>
-                ))}
-              </select>
+                onChange={setCropInput}
+                capitalize
+                className="mt-2"
+                options={SUPPORTED_CROPS.map((c) => ({ value: c, label: c }))}
+              />
               {fieldErrors.crop && (
-                <p className="mt-1 text-xs text-red-500">{fieldErrors.crop}</p>
+                <p className="mt-1.5 text-xs text-black dark:text-white font-medium">{fieldErrors.crop}</p>
               )}
-              <p className="mt-1 text-xs text-gray-400">Currently supported agricultural crops</p>
+              <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">Currently supported agricultural crops</p>
             </div>
 
             {/* Sowing Date */}
             <div>
-              <label htmlFor="sowingDate" className="block text-sm font-semibold text-gray-700">
-                Sowing Date <span className="text-red-500">*</span>
+              <label htmlFor="sowingDate" className="block text-[11px] uppercase tracking-[0.14em] text-black/70 dark:text-white/70">
+                Sowing Date *
               </label>
               <input
                 id="sowingDate"
                 type="date"
                 value={sowingDateInput}
                 onChange={(e) => setSowingDateInput(e.target.value)}
-                className={`mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition focus:ring-2 ${
-                  fieldErrors.sowingDate
-                    ? "border-red-300 focus:border-red-500 focus:ring-red-200"
-                    : "border-gray-300 focus:border-blue-500 focus:ring-blue-100"
-                }`}
+                className="mt-2 w-full border-b border-black/30 dark:border-white/30 bg-transparent px-0 py-2 text-sm tabular-nums text-black dark:text-white outline-none focus:border-black dark:focus:border-white transition-colors"
               />
               {fieldErrors.sowingDate && (
-                <p className="mt-1 text-xs text-red-500">{fieldErrors.sowingDate}</p>
+                <p className="mt-1.5 text-xs text-black dark:text-white font-medium">{fieldErrors.sowingDate}</p>
               )}
-              <p className="mt-1 text-xs text-gray-400">Date seeds were or will be planted</p>
+              <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">Date seeds were or will be planted</p>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-6 pt-6 border-t border-black/15 dark:border-white/15">
             {profile && (
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="rounded-lg border border-gray-300 px-5 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50 transition"
+                className="text-xs text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
               >
                 Cancel
               </button>
             )}
             <button
               type="submit"
-              className="rounded-lg bg-blue-600 px-6 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 transition"
+              className="bg-black dark:bg-white hover:opacity-85 px-6 py-3 text-xs font-medium text-white dark:text-black transition-opacity cursor-pointer"
             >
               Save Profile
             </button>

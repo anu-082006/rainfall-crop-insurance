@@ -4,6 +4,7 @@
  * app/catalogue/page.tsx
  *
  * Screen 2 & Screen 3: Policy Catalogue & AI Advisory (M3-C01 to M3-C04, M3-AP01 to AP07, M3-AP09).
+ * Upgraded to InsurTech Bento Grid dark theme with Geist typography and neon accents.
  *
  * Requirements:
  * - Reads catalogue dynamically from contract or mock reader (never hardcoded in UI).
@@ -25,6 +26,7 @@ import AiRecommendationPanel from "@/components/ai/AiRecommendationPanel";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import ErrorNotice from "@/components/shared/ErrorNotice";
 import { ROUTES } from "@/lib/utils/constants";
+import { IconCatalogue, IconFarm } from "@/components/shared/Icons";
 
 export default function CataloguePage() {
   const { address } = useWallet();
@@ -87,33 +89,58 @@ export default function CataloguePage() {
   }, [aiRecommendation]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12 text-black dark:text-white">
       {/* Page Title & Context Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-          Policy Catalogue
-        </h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Choose from 13 fixed parametric crop insurance options. Coverage triggers and payouts are predetermined by the smart contract.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+        <div className="space-y-3">
+          <p className="inline-flex items-center gap-2 text-xs text-black/60 dark:text-white/60">
+            <IconCatalogue className="h-4 w-4" />
+            <span>On-Chain Catalogue</span>
+            <span className="opacity-35">·</span>
+            <span>13 Options</span>
+            <span className="opacity-35">·</span>
+            <span>Zero Premium (RTT)</span>
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-extralight tracking-[-0.03em] text-black dark:text-white">
+            Policy Catalogue
+          </h1>
+          <p className="text-sm font-light text-black/65 dark:text-white/65 max-w-2xl leading-relaxed">
+            Choose from 13 fixed parametric crop insurance options. Coverage triggers and payouts are predetermined by the smart contract.
+          </p>
+        </div>
+
+        {profile && (
+          <div className="text-xs flex items-center gap-3 self-start sm:self-auto">
+            <IconFarm className="h-5 w-5 text-black dark:text-white" />
+            <div>
+              <p className="text-black/55 dark:text-white/55">Insured Farm Profile</p>
+              <p className="text-black dark:text-white font-medium">
+                {profile.crop.toUpperCase()} &middot; {profile.latitude.toFixed(2)}°N, {profile.longitude.toFixed(2)}°E
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Profile Prompt Banner (if profile missing) */}
       {!profile && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900 shadow-sm">
-          <div className="flex items-center gap-3">
-            <svg className="h-5 w-5 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-            </svg>
-            <p className="text-sm font-medium">
-              You haven&apos;t set up your farmer profile yet. Configure your location and crop to receive calibrated AI advisory recommendations.
-            </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-black/15 dark:border-white/15 pt-8">
+          <div className="flex items-start gap-4">
+            <IconFarm className="h-6 w-6 flex-shrink-0 text-black dark:text-white mt-0.5" />
+            <div>
+              <p className="text-base font-light text-black dark:text-white">
+                Farmer profile not configured
+              </p>
+              <p className="text-xs text-black/65 dark:text-white/65 mt-1 leading-relaxed">
+                Set up your coordinates and crop to unlock calibrated AI risk advisory and deficit probabilities.
+              </p>
+            </div>
           </div>
           <Link
             href={ROUTES.PROFILE}
-            className="flex-shrink-0 rounded-lg bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700 transition"
+            className="flex-shrink-0 inline-block bg-black dark:bg-white text-white dark:text-black hover:opacity-85 px-6 py-3 text-xs font-medium tracking-wide transition-opacity cursor-pointer"
           >
-            Set Up Profile
+            Set Up Profile &rarr;
           </Link>
         </div>
       )}

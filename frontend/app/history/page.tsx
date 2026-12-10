@@ -4,6 +4,7 @@
  * app/history/page.tsx
  *
  * Screen 8: Transaction & Event History (M3-H01, M3-H02).
+ * Upgraded to InsurTech Bento Grid dark theme with Geist typography and glowing accents.
  *
  * Requirements:
  * - Query and index PolicyEnrolled, RainfallReportAccepted, and ClaimPaid events
@@ -23,6 +24,7 @@ import { shortenAddress } from "@/lib/utils/formatters";
 import HistoryTable from "@/components/history/HistoryTable";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import ErrorNotice from "@/components/shared/ErrorNotice";
+import { IconLedger, IconWallet, IconEmpty } from "@/components/shared/Icons";
 
 export default function HistoryPage() {
   const { address, status, connect } = useWallet();
@@ -31,6 +33,7 @@ export default function HistoryPage() {
   const [events, setEvents] = useState<ContractEventItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [showSandboxBanner, setShowSandboxBanner] = useState<boolean>(true);
 
   const loadData = useCallback(async () => {
     if (!address) {
@@ -64,27 +67,33 @@ export default function HistoryPage() {
   }, [loadData]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10 text-black dark:text-white">
       {/* ── Page Header ────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-3">
+          <p className="inline-flex items-center gap-2 text-xs text-black/60 dark:text-white/60">
+            <IconLedger className="h-4 w-4" />
+            <span>On-Chain Audit Trail</span>
+            <span className="opacity-35">·</span>
+            <span>EVM Ledger</span>
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-extralight tracking-[-0.03em] text-black dark:text-white">
             Transaction History
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="text-sm font-light text-black/65 dark:text-white/65">
             On-chain ledger of policy creations, oracle rainfall reports, and claim payout settlements.
           </p>
         </div>
 
         {isConnected && address && (
-          <div className="flex items-center gap-2">
-            <span className="rounded-lg bg-gray-100 px-3 py-1.5 font-mono text-xs font-semibold text-gray-700">
-              Wallet: {shortenAddress(address, 5)}
+          <div className="flex items-center gap-5 text-xs">
+            <span className="text-black/65 dark:text-white/65 tabular-nums">
+              Wallet: <strong className="font-medium text-black dark:text-white">{shortenAddress(address, 5)}</strong>
             </span>
             <button
               type="button"
               onClick={loadData}
-              className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50 transition shadow-xs"
+              className="border-b border-black/40 dark:border-white/40 pb-0.5 text-xs font-medium text-black dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
               title="Refresh transaction history"
             >
               ↻ Refresh
@@ -94,37 +103,41 @@ export default function HistoryPage() {
       </div>
 
       {/* ── Mock Mode Disclosure Banner (RPD Appendix A.3) ──────────── */}
-      {(MOCK_MODE || !CONTRACT_ADDRESS) && (
-        <div className="rounded-xl border border-purple-200 bg-purple-50/80 p-4 text-xs text-purple-900 shadow-sm flex items-start gap-3">
-          <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-purple-600 text-white font-bold text-[10px]">
-            i
-          </span>
+      {(MOCK_MODE || !CONTRACT_ADDRESS) && showSandboxBanner && (
+        <div className="border-t border-black/15 dark:border-white/15 pt-5 text-xs text-black/75 dark:text-white/75 flex items-start justify-between gap-4">
           <div>
-            <p className="font-bold">Simulated Event Audit Trail Active</p>
-            <p className="mt-0.5 text-purple-700">
-              Displaying simulated contract events for the connected test wallet. In live production mode with Member 1&apos;s deployed contract, events are indexed directly from Ethereum logs via <code>queryFilter()</code>.
+            <p className="font-medium text-black dark:text-white">Demonstration Sandbox Audit Trail</p>
+            <p className="mt-1 text-black/65 dark:text-white/65 leading-relaxed">
+              Displaying simulated contract events for testing. When connected to a live deployed smart contract, transactions and oracle payouts are indexed directly from EVM logs via <code>queryFilter()</code>.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowSandboxBanner(false)}
+            className="text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white text-xs px-1 py-0.5 transition-colors cursor-pointer"
+            title="Dismiss notice"
+            aria-label="Dismiss notice"
+          >
+            ✕
+          </button>
         </div>
       )}
 
       {/* ── Disconnected Wallet State ───────────────────────────────── */}
       {!isConnected ? (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
-            </svg>
+        <div className="border-t border-black/15 dark:border-white/15 py-16 text-center">
+          <div className="mx-auto mb-4 flex items-center justify-center text-black dark:text-white">
+            <IconWallet className="h-10 w-10" />
           </div>
-          <h3 className="mt-4 text-base font-bold text-gray-900">Wallet Connection Required</h3>
-          <p className="mt-1 text-xs text-gray-500 max-w-sm mx-auto">
+          <h3 className="mt-4 text-xl font-extralight text-black dark:text-white">Wallet Connection Required</h3>
+          <p className="mt-2 text-xs text-black/65 dark:text-white/65 max-w-sm mx-auto">
             Connect your MetaMask wallet to view your personal policy enrollment and transaction history.
           </p>
           <div className="mt-6">
             <button
               type="button"
               onClick={connect}
-              className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition"
+              className="bg-black dark:bg-white text-white dark:text-black hover:opacity-85 px-6 py-3 text-xs font-medium tracking-wide transition-opacity cursor-pointer"
             >
               Connect Wallet
             </button>
@@ -137,7 +150,7 @@ export default function HistoryPage() {
         </div>
       ) : error ? (
         /* ── Error State ───────────────────────────────────────────── */
-        <div className="space-y-4">
+        <div className="space-y-4 border-t border-black/15 dark:border-white/15 pt-8">
           <ErrorNotice
             title="Failed to Load Transaction History"
             message={error}
@@ -146,22 +159,25 @@ export default function HistoryPage() {
           <button
             type="button"
             onClick={loadData}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition"
+            className="bg-black dark:bg-white text-white dark:text-black hover:opacity-85 px-5 py-2.5 text-xs font-medium transition-opacity cursor-pointer"
           >
             Retry Loading History
           </button>
         </div>
       ) : events.length === 0 ? (
         /* ── Empty State ───────────────────────────────────────────── */
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center shadow-sm">
-          <p className="text-base font-bold text-gray-700">No Transactions Found</p>
-          <p className="mt-1 text-xs text-gray-400 max-w-sm mx-auto">
+        <div className="border-t border-black/15 dark:border-white/15 py-16 text-center">
+          <div className="mx-auto mb-4 flex items-center justify-center text-black dark:text-white">
+            <IconEmpty className="h-12 w-12" />
+          </div>
+          <p className="text-xl font-extralight text-black dark:text-white">No Transactions Found</p>
+          <p className="mt-2 text-xs text-black/65 dark:text-white/65 max-w-sm mx-auto">
             No policy enrollments or claim settlements have been recorded for this wallet address yet.
           </p>
           <div className="mt-6">
             <Link
               href={ROUTES.CATALOGUE}
-              className="inline-flex rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition"
+              className="inline-flex bg-black dark:bg-white text-white dark:text-black hover:opacity-85 px-5 py-2.5 text-xs font-medium transition-opacity"
             >
               Browse Policy Catalogue &rarr;
             </Link>
@@ -169,7 +185,9 @@ export default function HistoryPage() {
         </div>
       ) : (
         /* ── Active History Table ───────────────────────────────────── */
-        <HistoryTable events={events} />
+        <div className="border-t border-black/15 dark:border-white/15 pt-6">
+          <HistoryTable events={events} />
+        </div>
       )}
     </div>
   );

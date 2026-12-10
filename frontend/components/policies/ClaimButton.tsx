@@ -9,6 +9,8 @@
  * - Submits claim transaction via contractHelpers.claimPolicy (M3-R04)
  * - Error mapping for AlreadyClaimed, InsufficientPayoutBalance, NotPolicyOwner, etc. (M3-R06)
  * - Claim confirmation screen (Screen 7 / M3-R09) with tx hash, RTT received, and token balance refresh
+ *
+ * Upgraded to InsurTech dark theme with glowing receipt aura and Geist typography.
  */
 
 import React, { useState, useMemo } from "react";
@@ -146,45 +148,45 @@ export default function ClaimButton({
     <div className="space-y-4">
       {/* ── Screen 7: Claim Confirmation Receipt (M3-R09) ────────────────────── */}
       {step === "confirmed" && (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-6">
+        <div className="rounded-2xl bg-transparent p-6 shadow-xl">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm">
-              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="flex items-center justify-center text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
+              <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
             </div>
             <div className="flex-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-900 dark:text-neutral-300">
                 Claim Confirmation (Screen 7)
               </span>
-              <h4 className="text-lg font-bold text-emerald-950">
+              <h4 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Payout Transferred Successfully!
               </h4>
-              <p className="mt-1 text-xs text-emerald-800">
+              <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
                 The smart contract has verified your claim and transferred{" "}
-                <span className="font-bold text-emerald-950">{payoutFormatted}</span> to your wallet.
+                <span className="font-extrabold text-black dark:text-white font-mono">{payoutFormatted}</span> to your wallet.
               </p>
 
-              <div className="mt-4 grid grid-cols-1 gap-2 rounded-lg bg-white/80 p-3.5 text-xs text-emerald-950 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl bg-white dark:bg-[#070A0F] p-4 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2 shadow-inner">
                 <div>
-                  <span className="text-emerald-700">Payout Received:</span>{" "}
-                  <span className="font-mono font-bold text-emerald-900">{payoutFormatted}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Payout Received:</span>{" "}
+                  <span className="font-mono font-extrabold text-black dark:text-white ml-1">{payoutFormatted}</span>
                 </div>
                 {blockNumber !== null && (
                   <div>
-                    <span className="text-emerald-700">Block Number:</span>{" "}
-                    <span className="font-mono font-semibold">{blockNumber}</span>
+                    <span className="text-slate-500 dark:text-slate-400">Block Number:</span>{" "}
+                    <span className="font-mono font-semibold text-slate-900 dark:text-white ml-1">#{blockNumber}</span>
                   </div>
                 )}
                 {txHash && (
                   <div className="sm:col-span-2">
-                    <span className="text-emerald-700">Transaction Hash:</span>{" "}
-                    <span className="font-mono text-[11px] text-gray-700 break-all">{txHash}</span>
+                    <span className="text-slate-500 dark:text-slate-400">Transaction Hash:</span>{" "}
+                    <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300 break-all ml-1">{txHash}</span>
                   </div>
                 )}
               </div>
 
-              <p className="mt-3 text-[11px] text-emerald-800">
+              <p className="mt-3 text-[11px] text-neutral-900 dark:text-neutral-300">
                 * Policy status is now updated to <strong>Claimed</strong>. Only one claim is permitted per policy.
               </p>
             </div>
@@ -194,15 +196,15 @@ export default function ClaimButton({
 
       {/* ── Transaction Submitting / Pending Spinner ───────────────────────── */}
       {(step === "submitting" || step === "pending") && (
-        <div className="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent flex-shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl bg-transparent p-4 shadow-md">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-neutral-500 border-t-transparent flex-shrink-0" />
           <div className="text-xs">
-            <p className="font-bold text-blue-900">
+            <p className="font-extrabold text-slate-900 dark:text-white">
               {step === "submitting"
                 ? "Requesting Signature in MetaMask..."
                 : "Claim Transaction Pending on Blockchain..."}
             </p>
-            <p className="text-blue-700 mt-0.5">
+            <p className="text-neutral-700 dark:text-neutral-300 mt-0.5">
               {step === "submitting"
                 ? "Please confirm the transaction in your wallet popup."
                 : "Awaiting block confirmation..."}
@@ -213,16 +215,16 @@ export default function ClaimButton({
 
       {/* ── Transaction Failure / Mapped Error (M3-R06) ────────────────────── */}
       {step === "failed" && error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4">
+        <div className="rounded-2xl bg-transparent p-4 shadow-md">
           <div className="flex items-start gap-3">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="flex items-center justify-center text-black dark:text-white flex-shrink-0 mt-0.5">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
             <div className="flex-1">
-              <h5 className="text-xs font-bold text-red-900">{error.title}</h5>
-              <p className="mt-1 text-xs text-red-700">{error.message}</p>
+              <h5 className="text-xs font-bold text-black dark:text-white">{error.title}</h5>
+              <p className="mt-1 text-xs text-black dark:text-white">{error.message}</p>
             </div>
           </div>
 
@@ -230,7 +232,7 @@ export default function ClaimButton({
             <button
               type="button"
               onClick={() => setStep("idle")}
-              className="rounded-lg border border-red-300 bg-white px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+              className="rounded-xl bg-transparent px-3 py-1 text-xs font-semibold text-black dark:text-white hover:bg-transparent transition-colors cursor-pointer"
             >
               Dismiss
             </button>
@@ -245,10 +247,10 @@ export default function ClaimButton({
             type="button"
             onClick={handleClaim}
             disabled={!canClaim || step === "submitting" || step === "pending"}
-            className={`w-full rounded-xl py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-md transition focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-2xl py-4 text-sm font-black uppercase tracking-wider transition-all focus:outline-none ${
               canClaim && step !== "submitting" && step !== "pending"
-                ? "bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-400 cursor-pointer"
-                : "bg-gray-300 text-gray-500 shadow-none cursor-not-allowed"
+                ? "bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
+                : "bg-white dark:bg-black text-slate-400 dark:text-slate-600 shadow-none cursor-not-allowed"
             }`}
           >
             {step === "submitting"
@@ -260,8 +262,8 @@ export default function ClaimButton({
 
           {/* Reason disabled message (M3-R05) */}
           {!canClaim && disabledReason && (
-            <p className="mt-2 text-center text-xs text-gray-500">
-              <span className="font-semibold text-gray-700">Claim Disabled:</span> {disabledReason}
+            <p className="mt-2.5 text-center text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-700 dark:text-slate-300">Claim Disabled:</span> {disabledReason}
             </p>
           )}
         </div>

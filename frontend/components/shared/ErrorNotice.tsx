@@ -2,41 +2,18 @@
 
 /**
  * ErrorNotice.tsx
- * Reusable inline error display component.
- * Used throughout the app to show plain-language error messages (RPD section 9).
- * Never renders null values, zeros or made-up data on error — only the message.
+ * Editorial borderless monochrome inline notice.
+ * Pure black text in light mode, pure white text in dark mode — no boxes or colored backgrounds.
  */
 
 import React from "react";
 
 interface ErrorNoticeProps {
-  /** The error message to display. Renders nothing if null or empty. */
   message: string | null | undefined;
-  /** Optional heading above the message */
   title?: string;
-  /** Visual variant */
   variant?: "error" | "warning" | "info";
-  /** Additional CSS classes */
   className?: string;
 }
-
-const VARIANT_STYLES = {
-  error: {
-    container: "bg-red-50 border border-red-200 text-red-800",
-    icon: "text-red-500",
-    title: "text-red-700",
-  },
-  warning: {
-    container: "bg-amber-50 border border-amber-200 text-amber-800",
-    icon: "text-amber-500",
-    title: "text-amber-700",
-  },
-  info: {
-    container: "bg-blue-50 border border-blue-200 text-blue-800",
-    icon: "text-blue-500",
-    title: "text-blue-700",
-  },
-};
 
 export default function ErrorNotice({
   message,
@@ -46,21 +23,18 @@ export default function ErrorNotice({
 }: ErrorNoticeProps) {
   if (!message) return null;
 
-  const styles = VARIANT_STYLES[variant];
-
   return (
     <div
       role="alert"
-      className={`flex items-start gap-3 rounded-lg p-4 text-sm ${styles.container} ${className}`}
+      className={`flex items-start gap-3 border-l-2 border-black dark:border-white pl-4 py-1 text-sm text-black dark:text-white ${className}`}
     >
-      {/* Icon */}
       <svg
-        className={`mt-0.5 h-5 w-5 flex-shrink-0 ${styles.icon}`}
+        className="mt-0.5 h-4 w-4 flex-shrink-0 text-black dark:text-white"
         fill="none"
         viewBox="0 0 24 24"
-        strokeWidth={2}
+        strokeWidth={1.75}
         stroke="currentColor"
-        aria-hidden
+        aria-hidden="true"
       >
         {variant === "info" ? (
           <path
@@ -79,9 +53,9 @@ export default function ErrorNotice({
 
       <div className="flex-1 min-w-0">
         {title && (
-          <p className={`font-semibold mb-1 ${styles.title}`}>{title}</p>
+          <p className="mb-0.5 font-medium text-black dark:text-white">{title}</p>
         )}
-        <p className="break-words">{message}</p>
+        <p className="break-words leading-relaxed text-black/75 dark:text-white/75">{message}</p>
       </div>
     </div>
   );
