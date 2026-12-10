@@ -238,23 +238,45 @@ select,
   animation: telemetryPulse 3s ease-in-out infinite;
 }
 
-/* Custom Smooth Scrollbar */
+/* Ultra-thin Minimal Monochrome Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) #FFFFFF;
+}
+
+html.dark {
+  scrollbar-color: rgba(255, 255, 255, 0.22) #000000;
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #FFFFFF;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(115, 115, 115, 0.4);
-  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(163, 163, 163, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 /* Suppress Next.js 15 devtools overlay and floating indicators */
