@@ -2,8 +2,8 @@
 
 /**
  * ScrollReveal.tsx
- * Deliberate, smooth scroll-triggered section reveal ("pop-up") using IntersectionObserver.
- * Triggers as soon as the user scrolls a section into view, rising slowly with ease-out deceleration.
+ * Smooth, deliberate scroll-triggered section reveal ("pop-up").
+ * Guarantees elements already in or above the viewport are immediately revealed and never stuck invisible.
  */
 
 import React, { useEffect, useRef, useState } from "react";
@@ -31,23 +31,47 @@ export default function ScrollReveal({
       return;
     }
 
+    const revealIfInView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.96) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInView()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
             setVisible(true);
-            observer.unobserve(entry.target);
+            observer.disconnect();
+            break;
           }
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.01,
+        rootMargin: "0px 0px -10px 0px",
       }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (revealIfInView()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
