@@ -20,6 +20,7 @@ import ErrorNotice from "@/components/shared/ErrorNotice";
 import PolicyCard from "@/components/policies/PolicyCard";
 import { IsoStyles, Tone } from "@/components/landing/iso";
 import { FarmArt, CatalogueArt, PolicyArt, OracleArt, TriggerArt, PayoutArt, LedgerArt } from "@/components/landing/IsoArt";
+import ScrollReveal from "@/components/shared/ScrollReveal";
 export default function DashboardPage() {
   const {
     status,
@@ -84,6 +85,7 @@ export default function DashboardPage() {
       </header>
 
       {/* Wallet */}
+      <ScrollReveal>
       <section className={`mt-16 ${rule} pt-10 grid gap-10 lg:grid-cols-[1fr_1.3fr]`}>
         <div>
           <h2 className={h2}>Wallet</h2>
@@ -147,8 +149,10 @@ export default function DashboardPage() {
           <p className="mt-5 text-xs text-neutral-500 dark:text-neutral-400">Rule: cumulative rainfall below the trigger pays the full amount.</p>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Launchpads */}
+      <ScrollReveal>
       <section aria-labelledby="actions-heading" className={`mt-20 ${rule} pt-10`}>
         <h2 id="actions-heading" className={h2}>Where to next</h2>
         <ul className="mt-10">
@@ -157,8 +161,10 @@ export default function DashboardPage() {
           <Launch href={ROUTES.HISTORY} Art={LedgerArt} n="03" title="History" text="Enrolments, rainfall reports and claim payouts for your wallet." />
         </ul>
       </section>
+      </ScrollReveal>
 
       {/* Policies */}
+      <ScrollReveal>
       <section aria-labelledby="policies-heading" className={`mt-20 ${rule} pt-10`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -198,6 +204,7 @@ export default function DashboardPage() {
           )}
         </div>
       </section>
+      </ScrollReveal>
     </div>
   );
 }

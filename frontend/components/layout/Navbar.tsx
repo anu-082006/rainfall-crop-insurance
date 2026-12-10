@@ -17,6 +17,7 @@ import { ROUTES } from "@/lib/utils/constants";
 import { Logo } from "@/components/brand/Logo";
 
 const NAV_LINKS = [
+  { href: "/",              label: "Home" },
   { href: ROUTES.DASHBOARD, label: "Dashboard" },
   { href: ROUTES.PROFILE,   label: "My Profile" },
   { href: ROUTES.CATALOGUE, label: "Catalogue" },
