@@ -88,12 +88,6 @@ export default function Footer() {
               </dl>
             </div>
           </div>
-
-          {/* Bottom Legal / Academic Line */}
-          <div className="mt-12 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-light text-black/50 dark:text-white/50">
-            <p>© 2026 AgriShield Parametric Protocol. Academic &amp; Demonstration Sandbox.</p>
-            <p>Parametric risk score reflects historical climatology and does not guarantee future rainfall.</p>
-          </div>
         </div>
         </ScrollReveal>
       </div>
