@@ -477,20 +477,36 @@ sequenceDiagram
     UI->>Token: Refresh balance -> Farmer balance increases!
 ```
 
-### How to Use the Application (Step-by-Step Guide):
+### How to Use the Application (Step-by-Step User & Navigation Guide):
 
-> **Quick Preview Tip:** Want to explore the UI and live AI recommendations without running a local blockchain? Start only **Terminal 2 (FastAPI)** and **Terminal 3 (Frontend)** with `NEXT_PUBLIC_MOCK_MODE=true` in `frontend/.env.local` (or `$env:NEXT_PUBLIC_MOCK_MODE="true"; bun run dev` in PowerShell).
+> **Quick Preview Tip (No Blockchain Needed):** Want to explore the UI and live AI recommendations without running Anvil or configuring MetaMask? Start only **Terminal 2 (FastAPI)** and **Terminal 3 (Frontend)** with `NEXT_PUBLIC_MOCK_MODE=true` in `frontend/.env.local` (or `$env:NEXT_PUBLIC_MOCK_MODE="true"; bun run dev` in PowerShell).
 
-1. **Landing Page (`/`):** Explore the monochrome hero with live rain animation, seasonal rainfall threshold chart, isometric settlement flow, and 13-option overview. Toggle **Light / Dark Mode** using the sun/moon icon in the top-right navbar, then click **Open dashboard** (or **Dashboard** in the navbar).
-2. **Wallet Connection (`/dashboard`):** Click **Connect Wallet** to open MetaMask (configured to `Anvil Local`, Chain ID `31337`). Your shortened address (`0xf39f...2266`), network name, and live `RTT` token balance appear in the navbar and Wallet Hub.
-3. **Farmer Profile (`/profile`):** Click **My Profile**. Either pick a one-click **Quick Preset** (e.g., Anantapur, Bellary) or enter Farm Latitude (`16.31`), Longitude (`80.44`), Crop (`Groundnut`), and Sowing Date (`2026-06-15`), then click **Save Profile**. Profiles are persisted locally per wallet address.
-4. **AI Policy Recommendation (`/catalogue` — Section `01 / AI Advisory`):** Queries FastAPI `/recommend` using your saved profile and all 13 contract options. Displays the **Top Recommendation** with estimated shortfall probability, trigger threshold, payout, suggested start date, and an expandable **Compare All Options** view.
-5. **Catalogue Review (`/catalogue` — Section `02 / On-Chain Catalogue`):** Browse all 13 immutable contract options with **Risk Tier** (`All`, `Demo`, `Severe`, `Moderate`, `Mild`) and **Duration** (`2 hours` to `120 days`) filters. Click **Select Recommended Option & Pre-fill Date →** or select any option card.
+#### First-Time MetaMask Setup (For Live Local Blockchain Mode)
+1. **Install & Unlock MetaMask** in Chrome/Brave/Edge ([metamask.io](https://metamask.io/)).
+2. **Add the Local Anvil Network:** Open MetaMask → Network dropdown (top-left) → **Add a network manually**:
+   - **Network Name:** `Anvil Local`
+   - **RPC URL:** `http://127.0.0.1:8545`
+   - **Chain ID:** `31337`
+   - **Currency Symbol:** `ETH`
+   - Click **Save** and switch to **Anvil Local**.
+3. **Import Pre-Funded Anvil Test Account 0:** Click Account dropdown (top-center) → **+ Add account or hardware wallet** → **Import account** → paste Private Key:
+   ```text
+   0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+   ```
+   *(Local Anvil test key only — shows `10000 ETH` on Chain `31337`; never use on mainnet.)*
+4. **Connect to AgriShield:** Open [http://localhost:3000](http://localhost:3000), click **Connect Wallet** in the top-right navbar, and approve the MetaMask prompt. *(If MetaMask says "Approval request already pending", click the MetaMask fox icon in your browser toolbar to approve or clear the waiting prompt.)*
+
+#### Navigating the Entire Workflow (Page by Page)
+1. **Landing Page (`/` — `Home`):** Explore the monochrome hero with live rain animation, seasonal rainfall threshold chart, isometric settlement flow, and 13-option overview. Toggle **Light / Dark Mode** using the sun/moon icon in the top-right navbar, then click **Open dashboard** (or **Dashboard** in the navbar).
+2. **Farmer Dashboard (`/dashboard` — `Dashboard`):** Verify your connected wallet (`0xf39f...2266`), `Anvil Local` network, and live `RTT` token balance. View the 4-step settlement overview, quick navigation links, and your **Policies** list.
+3. **Farmer Profile (`/profile` — `My Profile`):** Click **My Profile** in the navbar. Either pick a one-click **Quick Preset** (e.g., Anantapur, Bellary) or enter Farm Latitude (`16.31`), Longitude (`80.44`), select a Crop (`Groundnut`) from the dropdown, and choose a Sowing Date (`2026-06-15`), then click **Save Profile**. Profiles are saved locally per wallet address.
+4. **AI Policy Recommendation (`/catalogue` — `01 / AI Advisory`):** Click **Catalogue** in the navbar. The app automatically queries FastAPI `/recommend` with your profile and all 13 contract options, displaying the **Top Recommendation** (shortfall probability, trigger threshold, payout, suggested start date) and an expandable **Compare All Options** breakdown.
+5. **Catalogue Review (`/catalogue` — `02 / On-Chain Catalogue`):** Filter all 13 immutable contract options by **Risk Tier** (`All`, `Demo`, `Severe`, `Moderate`, `Mild`) or **Duration** (`2 hours` to `120 days`). Click **Select Recommended Option & Pre-fill Date →** or select any option card (use **Option #0** for a 2-hour demo window).
 6. **Review & Enroll (`/enroll`):**
-   - **Step 1:** Confirm or adjust the future start date (Options `1–12` align to `00:00:00 UTC` whole days; Option `0` Demo aligns to exact full UTC hours).
-   - **Step 2:** Review the 2×2 fixed terms grid, computed end-time preview, and farm profile, then click **Confirm & Enroll** and approve the transaction in MetaMask.
-7. **Policy Details & Claim (`/policies/[id]`):** Open any enrolled policy from **Dashboard → Policies** or by clicking **`Policy #<id> →`** in **History**. Track its live status (`SCHEDULED` → `ACTIVE` → `AWAITING_REPORT` → `ELIGIBLE` / `NOT_ELIGIBLE` → `CLAIMED`) and inspect the **Oracle Rainfall Report**. Once verified rainfall is strictly below the trigger, click **Claim Payout** to execute `contract.claim()` and transfer `RTT` tokens to your wallet.
-8. **Transaction Ledger (`/history`):** Filterable audit trail (`All Events`, `Enrollments`, `Oracle Reports`, `Claims Settled`) with search by Policy ID / Tx hash, direct links to each policy detail page, and one-click hash copy.
+   - **Step 1 (Start Date):** Keep the AI-suggested date or pick a future start time (Options `1–12` align to `00:00:00 UTC` whole days; Option `0` aligns to exact full UTC hours).
+   - **Step 2 (Review & Confirm):** Verify the 2×2 fixed terms grid, computed end-time preview, and farm profile, then click **Confirm & Enroll** and confirm the transaction in MetaMask.
+7. **Policy Details & Claim (`/policies/[id]`):** Track any enrolled policy later by opening it from **Dashboard → Policies** or clicking **`Policy #<id> →`** in **History**. Monitor its live status (`SCHEDULED` → `ACTIVE` → `AWAITING_REPORT` → `ELIGIBLE` / `NOT_ELIGIBLE` → `CLAIMED`) and **Oracle Rainfall Report**. Once verified rainfall is strictly below the trigger, click **Claim Payout** to execute `contract.claim()` and transfer `RTT` tokens to your wallet.
+8. **Transaction Ledger (`/history` — `History`):** Click **History** in the navbar to inspect your filterable audit trail (`All Events`, `Enrollments`, `Oracle Reports`, `Claims Settled`), search by Policy ID or Tx hash, jump to any policy detail page, or copy transaction hashes in one click.
 
 ---
 
