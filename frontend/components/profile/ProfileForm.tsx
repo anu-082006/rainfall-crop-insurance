@@ -16,6 +16,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useWallet } from "@/lib/wallet/walletContext";
+import CustomSelect from "@/components/shared/CustomSelect";
 import {
   clearProfile,
   FarmerProfile,
@@ -314,18 +315,14 @@ export default function ProfileForm() {
               <label htmlFor="crop" className="block text-[11px] uppercase tracking-[0.14em] text-black/70 dark:text-white/70">
                 Crop Type *
               </label>
-              <select
+              <CustomSelect
                 id="crop"
                 value={cropInput}
-                onChange={(e) => setCropInput(e.target.value)}
-                className="mt-2 w-full border-b border-black/30 dark:border-white/30 bg-transparent px-0 py-2 text-sm capitalize text-black dark:text-white outline-none focus:border-black dark:focus:border-white transition-colors cursor-pointer"
-              >
-                {SUPPORTED_CROPS.map((c) => (
-                  <option key={c} value={c} className="bg-white dark:bg-black text-black dark:text-white capitalize">
-                    {c}
-                  </option>
-                ))}
-              </select>
+                onChange={setCropInput}
+                capitalize
+                className="mt-2"
+                options={SUPPORTED_CROPS.map((c) => ({ value: c, label: c }))}
+              />
               {fieldErrors.crop && (
                 <p className="mt-1.5 text-xs text-black dark:text-white font-medium">{fieldErrors.crop}</p>
               )}

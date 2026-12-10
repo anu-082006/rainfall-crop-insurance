@@ -56,7 +56,7 @@ export default function AdminPage() {
       <div className="floating-panel p-6 shadow-xl">
         <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
           Admin actions (mint, fund) will be implemented here. Until then, use
-          the equivalent <code className="font-mono bg-slate-100 dark:bg-slate-900 px-2 py-0.5 rounded text-xs text-black dark:text-white font-bold">cast</code> commands documented in the README.
+          the equivalent <code className="font-mono bg-white dark:bg-black px-2 py-0.5 rounded text-xs text-black dark:text-white font-bold">cast</code> commands documented in the README.
         </p>
       </div>
     </div>

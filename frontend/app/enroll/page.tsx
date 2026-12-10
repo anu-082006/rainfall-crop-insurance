@@ -35,6 +35,7 @@ import { ROUTES } from "@/lib/utils/constants";
 import StartDatePicker from "@/components/enrollment/StartDatePicker";
 import EnrollReview from "@/components/enrollment/EnrollReview";
 import TxStatus, { TxDetails } from "@/components/enrollment/TxStatus";
+import CustomSelect from "@/components/shared/CustomSelect";
 import { IconPolicy, IconEnroll } from "@/components/shared/Icons";
 
 function EnrollContent() {
@@ -249,23 +250,20 @@ function EnrollContent() {
               Choose from the 13 fixed contract options (Option 0 Demo or Options 1–12 Seasonal)
             </p>
           </div>
-          <select
+          <CustomSelect
             id="option-select"
-            value={selectedOptionId ?? ""}
+            value={selectedOptionId !== null ? String(selectedOptionId) : ""}
             disabled={tx.step === "submitting" || tx.step === "pending"}
-            onChange={(e) => {
-              setSelectedOptionId(Number(e.target.value));
+            onChange={(val) => {
+              setSelectedOptionId(Number(val));
               setTx({ step: "idle" });
             }}
-            className="border-b border-black/30 dark:border-white/30 bg-transparent px-1 py-2 text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white cursor-pointer"
-          >
-            {catalogue.map((opt) => (
-              <option key={opt.optionId} value={opt.optionId} className="bg-white dark:bg-black text-black dark:text-white">
-                {opt.isDemo ? "[DEMO 2H] " : `[${opt.riskLabel.toUpperCase()}] `}
-                Option #{opt.optionId} &mdash; Trigger: {opt.triggerMm} mm | Payout: {opt.payoutRtt} RTT
-              </option>
-            ))}
-          </select>
+            className="w-full sm:w-[380px]"
+            options={catalogue.map((opt) => ({
+              value: String(opt.optionId),
+              label: `${opt.isDemo ? "[DEMO 2H] " : `[${opt.riskLabel.toUpperCase()}] `}Option #${opt.optionId} — ${opt.triggerMm} mm | ${opt.payoutRtt} RTT`,
+            }))}
+          />
         </div>
       </div>
 

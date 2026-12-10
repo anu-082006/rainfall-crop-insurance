@@ -2,16 +2,7 @@
 
 /**
  * HistoryTable.tsx
- *
- * Responsive transaction and event history table (M3-H01, M3-H02):
- * - Displays PolicyEnrolled, RainfallReportAccepted, and ClaimPaid events
- * - Shows block number, policy ID, terms/amounts, and transaction hash
- * - One-click transaction hash copy button with temporary copied feedback
- * - Direct navigation link to policy detail page (/policies/[id])
- * - Filter by event type (All, Enrollments, Reports, Claims) and search filter
- * - Clearly distinguishes mock events from verified on-chain transactions
- *
- * Upgraded to Cruip Mosaic / Geist InsurTech design with tabular monospace numbers and glowing accents.
+ * Pure black/white monochrome event ledger — zero grey boxes, crisp underline filters and bordered copy controls.
  */
 
 import React, { useState, useMemo } from "react";
@@ -29,7 +20,6 @@ export default function HistoryTable({ events }: HistoryTableProps) {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
 
-  // Copy transaction hash to clipboard
   const handleCopyHash = async (hash: string) => {
     try {
       await navigator.clipboard.writeText(hash);
@@ -40,14 +30,9 @@ export default function HistoryTable({ events }: HistoryTableProps) {
     }
   };
 
-  // Filter events
   const filteredEvents = useMemo(() => {
     return events.filter((evt) => {
-      // Type filter
-      if (filterType !== "ALL" && evt.eventType !== filterType) {
-        return false;
-      }
-      // Search filter (policyId or txHash)
+      if (filterType !== "ALL" && evt.eventType !== filterType) return false;
       if (searchQuery.trim() !== "") {
         const query = searchQuery.toLowerCase().trim();
         const matchPolicy = evt.policyId.toString().includes(query);
@@ -60,47 +45,51 @@ export default function HistoryTable({ events }: HistoryTableProps) {
   }, [events, filterType, searchQuery]);
 
   return (
-    <div className="space-y-4">
-      {/* ── Filters and Search Strip ────────────────────────────────────── */}
-      <div className="flex flex-col gap-4 floating-panel p-4 shadow-lg sm:flex-row sm:items-center sm:justify-between">
-        {/* Type Filter Buttons */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold uppercase text-slate-500 mr-1 font-mono">Event:</span>
+    <div className="space-y-6 text-black dark:text-white">
+      {/* ── Filters and Search Strip (pure monochrome, zero grey boxes) ─── */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-black/15 dark:border-white/15 pb-5">
+        <div className="flex flex-wrap items-center gap-6">
+          <span className="text-[11px] uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
+            Event
+          </span>
           {[
             { id: "ALL", label: "All Events" },
             { id: "ENROLLMENT", label: "Enrollments" },
             { id: "REPORT", label: "Oracle Reports" },
             { id: "CLAIM", label: "Claims Settled" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilterType(tab.id)}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                filterType === tab.id
-                  ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 shadow-md"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ].map((tab) => {
+            const active = filterType === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilterType(tab.id)}
+                className={`pb-1 text-xs transition-all cursor-pointer border-b ${
+                  active
+                    ? "border-black dark:border-white text-black dark:text-white font-medium opacity-100"
+                    : "border-transparent text-black dark:text-white opacity-55 hover:opacity-100 font-light"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Search Bar */}
+        {/* Search Input (clean bottom hairline, zero grey fill) */}
         <div className="relative min-w-[240px]">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search Policy ID or Tx..."
-            className="w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-neutral-500/50 shadow-inner border-none"
+            className="w-full border-b border-black/35 dark:border-white/35 bg-transparent px-0 py-1.5 text-xs text-black dark:text-white placeholder-black/40 dark:placeholder-white/40 outline-none focus:border-black dark:focus:border-white"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-2 text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+              className="absolute right-0 top-1.5 text-xs text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white cursor-pointer"
             >
               ✕
             </button>
@@ -109,9 +98,9 @@ export default function HistoryTable({ events }: HistoryTableProps) {
       </div>
 
       {/* ── Results Summary ────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1 font-mono">
+      <div className="flex items-center justify-between text-xs text-black/60 dark:text-white/60">
         <span>
-          Showing <strong className="text-slate-900 dark:text-white">{filteredEvents.length}</strong> of {events.length} transactions
+          Showing <strong className="font-medium text-black dark:text-white">{filteredEvents.length}</strong> of {events.length} transactions
         </span>
         {(filterType !== "ALL" || searchQuery !== "") && (
           <button
@@ -120,162 +109,124 @@ export default function HistoryTable({ events }: HistoryTableProps) {
               setFilterType("ALL");
               setSearchQuery("");
             }}
-            className="text-neutral-900 dark:text-neutral-300 hover:underline font-bold cursor-pointer"
+            className="border-b border-black dark:border-white pb-0.5 text-black dark:text-white font-medium cursor-pointer"
           >
             Reset Filters
           </button>
         )}
       </div>
 
-      {/* ── Transactions Table (Desktop & Mobile) ──────────────────────── */}
+      {/* ── Transactions Table ─────────────────────────────────────────── */}
       {filteredEvents.length > 0 ? (
-        <div className="overflow-hidden floating-panel shadow-xl">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-100 dark:divide-slate-800/60 text-left text-xs">
-              <thead className="bg-transparent dark:bg-black/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
-                <tr>
-                  <th scope="col" className="px-4 py-3.5">
-                    Event Type
-                  </th>
-                  <th scope="col" className="px-4 py-3.5">
-                    Policy ID
-                  </th>
-                  <th scope="col" className="px-4 py-3.5">
-                    Activity &amp; Details
-                  </th>
-                  <th scope="col" className="px-4 py-3.5">
-                    Block
-                  </th>
-                  <th scope="col" className="px-4 py-3.5">
-                    Timestamp
-                  </th>
-                  <th scope="col" className="px-4 py-3.5">
-                    Transaction Hash
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40 bg-transparent">
-                {filteredEvents.map((evt) => {
-                  const isCopied = copiedHash === evt.transactionHash;
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-black/15 dark:divide-white/15 text-left text-xs">
+            <thead className="text-[10px] uppercase tracking-[0.16em] text-black/55 dark:text-white/55">
+              <tr>
+                <th scope="col" className="py-3.5 pr-4 font-medium">Event Type</th>
+                <th scope="col" className="py-3.5 px-4 font-medium">Policy ID</th>
+                <th scope="col" className="py-3.5 px-4 font-medium">Activity &amp; Details</th>
+                <th scope="col" className="py-3.5 px-4 font-medium">Block</th>
+                <th scope="col" className="py-3.5 px-4 font-medium">Timestamp</th>
+                <th scope="col" className="py-3.5 pl-4 font-medium">Transaction Hash</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/10 dark:divide-white/10">
+              {filteredEvents.map((evt) => {
+                const isCopied = copiedHash === evt.transactionHash;
+                const eventLabel =
+                  evt.eventType === "ENROLLMENT"
+                    ? "Policy Enrolled"
+                    : evt.eventType === "REPORT"
+                    ? "Oracle Report"
+                    : evt.eventType === "CLAIM"
+                    ? "Claim Paid"
+                    : evt.eventName;
 
-                  // Event badge styling
-                  let badgeClass = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
-                  let eventLabel: string = evt.eventName;
-
-                  if (evt.eventType === "ENROLLMENT") {
-                    badgeClass = "bg-transparent text-neutral-700 dark:text-neutral-300";
-                    eventLabel = "Policy Enrolled";
-                  } else if (evt.eventType === "REPORT") {
-                    badgeClass = "bg-transparent text-neutral-700 dark:text-neutral-300";
-                    eventLabel = "Oracle Report";
-                  } else if (evt.eventType === "CLAIM") {
-                    badgeClass = "bg-transparent text-neutral-900 dark:text-neutral-300";
-                    eventLabel = "Claim Paid";
-                  }
-
-                  return (
-                    <tr key={evt.id} className="hover:bg-transparent dark:hover:bg-slate-800/30 transition-colors">
-                      {/* Event Type Badge */}
-                      <td className="whitespace-nowrap px-4 py-3.5 font-medium">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`inline-flex items-center px-0 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm ${badgeClass}`}
-                          >
-                            {eventLabel}
+                return (
+                  <tr key={evt.id} className="transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
+                    <td className="whitespace-nowrap py-4 pr-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] uppercase tracking-[0.1em] font-medium text-black dark:text-white">
+                          {eventLabel}
+                        </span>
+                        {evt.isMock && (
+                          <span className="border border-black/25 dark:border-white/25 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.12em] text-black/65 dark:text-white/65">
+                            MOCK
                           </span>
-                          {evt.isMock && (
-                            <span className="rounded bg-transparent px-1.5 py-0.5 text-[9px] font-bold text-neutral-700 dark:text-neutral-300">
-                              MOCK
+                        )}
+                      </div>
+                    </td>
+
+                    <td className="whitespace-nowrap py-4 px-4 tabular-nums">
+                      <Link
+                        href={ROUTES.POLICY(evt.policyId)}
+                        className="font-medium text-black dark:text-white underline-offset-4 hover:underline"
+                      >
+                        Policy #{evt.policyId} &rarr;
+                      </Link>
+                    </td>
+
+                    <td className="py-4 px-4">
+                      <div className="max-w-md">
+                        <p className="font-medium text-black dark:text-white">{evt.summary}</p>
+                        <div className="mt-0.5 flex flex-wrap gap-3 text-[11px] text-black/60 dark:text-white/60 tabular-nums">
+                          {evt.details.optionId !== undefined && <span>Option #{evt.details.optionId}</span>}
+                          {evt.details.rainfallMm !== undefined && (
+                            <span>Precipitation: {evt.details.rainfallMm} mm</span>
+                          )}
+                          {evt.details.amountRtt && (
+                            <span className="font-medium text-black dark:text-white">
+                              Payout: {evt.details.amountRtt} RTT
                             </span>
                           )}
                         </div>
-                      </td>
+                      </div>
+                    </td>
 
-                      {/* Policy ID Link */}
-                      <td className="whitespace-nowrap px-4 py-3.5 font-mono">
-                        <Link
-                          href={ROUTES.POLICY(evt.policyId)}
-                          className="font-bold text-neutral-900 dark:text-neutral-300 hover:underline transition-colors"
+                    <td className="whitespace-nowrap py-4 px-4 tabular-nums text-black/65 dark:text-white/65">
+                      #{evt.blockNumber}
+                    </td>
+
+                    <td className="whitespace-nowrap py-4 px-4 tabular-nums text-black/65 dark:text-white/65">
+                      {formatUnixTimestamp(evt.timestamp)}
+                    </td>
+
+                    <td className="whitespace-nowrap py-4 pl-4 tabular-nums">
+                      <div className="flex items-center gap-3">
+                        <span title={evt.transactionHash} className="text-black/70 dark:text-white/70">
+                          {shortenTxHash(evt.transactionHash, 5)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyHash(evt.transactionHash)}
+                          className={`border px-2.5 py-0.5 text-[10px] uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                            isCopied
+                              ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
+                              : "border-black/30 dark:border-white/30 text-black dark:text-white hover:border-black dark:hover:border-white"
+                          }`}
+                          title="Copy full transaction hash to clipboard"
                         >
-                          Policy #{evt.policyId} &rarr;
-                        </Link>
-                      </td>
-
-                      {/* Details / Summary */}
-                      <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">
-                        <div className="max-w-md">
-                          <p className="font-semibold text-slate-900 dark:text-white">{evt.summary}</p>
-                          <div className="mt-0.5 flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                            {evt.details.optionId !== undefined && (
-                              <span>Option #{evt.details.optionId}</span>
-                            )}
-                            {evt.details.rainfallMm !== undefined && (
-                              <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Precipitation: {evt.details.rainfallMm} mm</span>
-                            )}
-                            {evt.details.amountRtt && (
-                              <span className="font-bold text-black dark:text-white">
-                                Payout: {evt.details.amountRtt} RTT
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Block Number */}
-                      <td className="whitespace-nowrap px-4 py-3.5 font-mono text-slate-500 dark:text-slate-400">
-                        #{evt.blockNumber}
-                      </td>
-
-                      {/* Timestamp */}
-                      <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                        {formatUnixTimestamp(evt.timestamp)}
-                      </td>
-
-                      {/* Transaction Hash with Copy Action (M3-H02) */}
-                      <td className="whitespace-nowrap px-4 py-3.5 font-mono">
-                        <div className="flex items-center gap-2">
-                          <span
-                            title={evt.transactionHash}
-                            className="text-slate-500 dark:text-slate-400 text-xs"
-                          >
-                            {shortenTxHash(evt.transactionHash, 5)}
-                          </span>
-
-                          <button
-                            type="button"
-                            onClick={() => handleCopyHash(evt.transactionHash)}
-                            className={`rounded-lg px-2 py-0.5 text-[10px] font-bold transition-all cursor-pointer ${
-                              isCopied
-                                ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950"
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-                            }`}
-                            title="Copy full transaction hash to clipboard"
-                          >
-                            {isCopied ? "✓ Copied" : "Copy"}
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                          {isCopied ? "✓ Copied" : "Copy"}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       ) : (
-        /* Empty Filter State */
-        <div className="floating-panel p-12 text-center text-slate-500 dark:text-slate-400 shadow-xl">
-          <p className="text-sm font-bold text-slate-900 dark:text-white">No transactions match your filter</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Try switching event types or clearing your search term.
-          </p>
+        <div className="py-12 text-center text-black/65 dark:text-white/65">
+          <p className="text-sm font-medium text-black dark:text-white">No transactions match your filter</p>
+          <p className="mt-1 text-xs">Try switching event types or clearing your search term.</p>
           <button
             type="button"
             onClick={() => {
               setFilterType("ALL");
               setSearchQuery("");
             }}
-            className="mt-4 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="mt-4 border border-black/30 dark:border-white/30 px-4 py-2 text-xs text-black dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
           >
             Clear Filters
           </button>

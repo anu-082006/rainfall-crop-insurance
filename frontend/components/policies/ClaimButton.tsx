@@ -250,7 +250,7 @@ export default function ClaimButton({
             className={`w-full rounded-2xl py-4 text-sm font-black uppercase tracking-wider transition-all focus:outline-none ${
               canClaim && step !== "submitting" && step !== "pending"
                 ? "bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
-                : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 shadow-none cursor-not-allowed"
+                : "bg-white dark:bg-black text-slate-400 dark:text-slate-600 shadow-none cursor-not-allowed"
             }`}
           >
             {step === "submitting"

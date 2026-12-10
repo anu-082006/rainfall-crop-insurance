@@ -218,27 +218,25 @@ export default function AiRecommendationPanel({
   const deficitPct = formatProbability(deficitProbability);
 
   return (
-    <div className="border-t border-black/15 dark:border-white/15 pt-8 space-y-8 text-black dark:text-white">
+    <div className="border-t-2 border-black dark:border-white pt-10 space-y-8 text-black dark:text-white">
       {/* ── Panel Header & Disclaimers (M3-AP01, M3-AP04) ────────────────────── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-5 border-b border-black/10 dark:border-white/10">
         <div className="flex items-start gap-3">
-          <IconAI className="h-6 w-6 mt-0.5 flex-shrink-0 text-black dark:text-white" />
+          <IconAI className="h-6 w-6 mt-1 flex-shrink-0 text-black dark:text-white" />
           <div>
-            <div className="flex flex-wrap items-baseline gap-3">
-              <h2 className="text-2xl font-extralight tracking-[-0.02em] text-black dark:text-white">
-                AI Policy Recommendation
-              </h2>
-              <span className="text-[11px] uppercase tracking-[0.14em] text-black/55 dark:text-white/55">
-                {isMockModel ? "Mock AI Model" : "Random Forest v1.0"}
-              </span>
-            </div>
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-black/50 dark:text-white/50">
+              01 / AI Advisory · {isMockModel ? "Mock AI Model" : "Random Forest v1.0"}
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extralight tracking-[-0.02em] text-black dark:text-white">
+              AI Policy Recommendation
+            </h2>
             <p className="text-xs text-black/60 dark:text-white/60 mt-1">
               Calibrated agro-climatic assessment based on 75-year ECMWF ERA5 precipitation archives.
             </p>
           </div>
         </div>
 
-        <p className="text-[11px] text-black/60 dark:text-white/60 sm:text-right">
+        <p className="text-[11px] text-black/55 dark:text-white/55 sm:text-right">
           Advisory only &middot; Smart contract decides claim eligibility
         </p>
       </div>
@@ -259,11 +257,11 @@ export default function AiRecommendationPanel({
         </div>
       </div>
 
-      {/* ── Main Recommended Option Block (M3-AP02) ─────────────────────────── */}
+      {/* ── Main Recommended Option Block (M3-AP02) — crisp white/black framed focal block ── */}
       {recommendedOption && (
-        <div className="border-t border-black dark:border-white pt-6 space-y-6">
+        <div className="border border-black/25 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-black/60 dark:text-white/60">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/60 dark:text-white/60">
               Top Recommendation · Option #{recommendedOption.optionId} · {recommendedOption.riskLabel} Protection
             </p>
             <h3 className="text-3xl sm:text-4xl font-extralight text-black dark:text-white tracking-[-0.03em]">

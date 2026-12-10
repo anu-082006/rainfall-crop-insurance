@@ -8,6 +8,7 @@
 import React, { useMemo, useState } from "react";
 import { CatalogueOption } from "@/lib/mock/mockCatalogue";
 import OptionCard from "./OptionCard";
+import CustomSelect from "@/components/shared/CustomSelect";
 
 interface CatalogueTableProps {
   options: CatalogueOption[];
@@ -40,18 +41,18 @@ export default function CatalogueTable({
 
   return (
     <div className="space-y-10 text-black dark:text-white">
-      {/* ── Fixed Terms Policy Notice (borderless editorial strip) ─────── */}
-      <div className="border-t border-black/15 dark:border-white/15 pt-6 flex items-start gap-3.5">
-        <div className="text-black dark:text-white flex-shrink-0 mt-0.5 opacity-75">
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.6} stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-          </svg>
-        </div>
-        <div>
-          <p className="text-sm font-medium text-black dark:text-white">Deterministic Smart Contract Catalogue</p>
-          <p className="mt-1 text-xs text-black/65 dark:text-white/65 leading-relaxed">
-            All policy durations, triggers, and guaranteed payouts are pre-committed on-chain in{" "}
-            <code className="text-black dark:text-white font-medium">CropInsurance.sol</code>. Select any catalogue option and specify your future start date.
+      {/* ── Section 02 Header & Fixed Terms Policy Notice ──────────────── */}
+      <div className="border-t-2 border-black dark:border-white pt-10 space-y-3">
+        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-black/50 dark:text-white/50">
+          02 / On-Chain Catalogue · 13 Fixed Options
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <h2 className="text-2xl sm:text-3xl font-extralight tracking-[-0.02em] text-black dark:text-white">
+            Deterministic Smart Contract Catalogue
+          </h2>
+          <p className="text-xs text-black/60 dark:text-white/60 max-w-md leading-relaxed">
+            All durations, triggers, and payouts are pre-committed in{" "}
+            <code className="text-black dark:text-white font-medium">CropInsurance.sol</code>.
           </p>
         </div>
       </div>
@@ -87,18 +88,13 @@ export default function CatalogueTable({
           <label htmlFor="duration-filter" className="text-[11px] uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
             Duration
           </label>
-          <select
+          <CustomSelect
             id="duration-filter"
             value={selectedDuration}
-            onChange={(e) => setSelectedDuration(e.target.value)}
-            className="border-b border-black/30 dark:border-white/30 bg-transparent px-1 py-1 text-xs text-black dark:text-white outline-none focus:border-black dark:focus:border-white cursor-pointer"
-          >
-            {DURATION_FILTERS.map((d) => (
-              <option key={d} value={d} className="bg-white dark:bg-black text-black dark:text-white">
-                {d}
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedDuration}
+            className="w-36"
+            options={DURATION_FILTERS.map((d) => ({ value: d, label: d }))}
+          />
         </div>
       </div>
 
