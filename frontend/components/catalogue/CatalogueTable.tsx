@@ -9,7 +9,7 @@
  * - Renders grid of OptionCard components
  * - Clear notice that policy terms are fixed by the contract and cannot be edited
  *
- * Upgraded to borderless shadowy floating layout with Primary Green #1a5b55.
+ * Upgraded to borderless shadowy floating layout with Primary Green #0a0a0a.
  */
 
 import React, { useMemo, useState } from "react";
@@ -50,7 +50,7 @@ export default function CatalogueTable({
     <div className="space-y-6">
       {/* ── Fixed Terms Policy Notice ─────────────────────────────────── */}
       <div className="rounded-3xl floating-panel p-5 sm:p-6 flex items-start gap-3.5">
-        <div className="text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0 mt-0.5">
+        <div className="text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
           </svg>
@@ -58,7 +58,7 @@ export default function CatalogueTable({
         <div>
           <p className="font-extrabold text-slate-900 dark:text-white">Deterministic Smart Contract Catalogue</p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            All policy durations, triggers, and guaranteed payouts are pre-committed on-chain in <code className="text-[#1a5b55] dark:text-[#4ea399] font-mono text-[11px] font-bold">CropInsurance.sol</code>. Select any catalogue option and specify your future start date.
+            All policy durations, triggers, and guaranteed payouts are pre-committed on-chain in <code className="text-neutral-900 dark:text-neutral-300 font-mono text-[11px] font-bold">CropInsurance.sol</code>. Select any catalogue option and specify your future start date.
           </p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function CatalogueTable({
               onClick={() => setSelectedRisk(risk)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
                 selectedRisk === risk
-                  ? "bg-[#1a5b55] text-white shadow-md hover:bg-[#22726b]"
+                  ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 shadow-md hover:bg-neutral-800 dark:hover:bg-neutral-200"
                   : "bg-slate-100 dark:bg-[#0D1218] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
               }`}
             >
@@ -127,7 +127,7 @@ export default function CatalogueTable({
               setSelectedRisk("All");
               setSelectedDuration("All");
             }}
-            className="mt-4 rounded-xl bg-[#1a5b55] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#22726b] transition"
+            className="mt-4 rounded-xl bg-neutral-950 dark:bg-white px-5 py-2.5 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:bg-neutral-800 dark:hover:bg-neutral-200 transition"
           >
             Reset Filters
           </button>

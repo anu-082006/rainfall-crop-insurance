@@ -3,7 +3,7 @@
 /**
  * WalletButton.tsx
  * Modern Web3 / DeFi styled wallet connection button.
- * Upgraded to borderless shadowy floating pills with Primary Green #1a5b55.
+ * Upgraded to borderless shadowy floating pills with Primary Green #0a0a0a.
  * Preserves all state logic, hydration protection, and MetaMask connection flows.
  */
 
@@ -37,7 +37,7 @@ export default function WalletButton() {
         <button
           type="button"
           disabled
-          className="rounded-xl bg-[#1a5b55] px-4 py-2 text-xs font-semibold text-white shadow-md opacity-90 cursor-default"
+          className="rounded-xl bg-neutral-950 dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 shadow-md opacity-90 cursor-default"
         >
           Connect Wallet
         </button>
@@ -52,7 +52,7 @@ export default function WalletButton() {
         <button
           type="button"
           onClick={connect}
-          className="rounded-xl bg-[#1a5b55] px-4 py-2 text-xs font-bold text-white shadow-md hover:shadow-lg hover:bg-[#22726b] transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none cursor-pointer"
+          className="rounded-xl bg-neutral-950 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none cursor-pointer"
         >
           <span className="flex items-center gap-1.5">
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -88,7 +88,7 @@ export default function WalletButton() {
         {/* Address + Network Pill */}
         <div className="flex items-center rounded-xl bg-slate-100 dark:bg-[#0D1218] p-1 shadow-sm">
           <div className="flex items-center gap-1.5 px-2.5 py-0.5">
-            <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+            <span className="h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
             <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">
               {shortenAddress(address ?? "")}
             </span>
@@ -121,7 +121,7 @@ export default function WalletButton() {
     return (
       <button
         disabled
-        className="rounded-xl bg-[#1a5b55]/80 px-4 py-2 text-xs font-semibold text-white cursor-wait shadow-md"
+        className="rounded-xl bg-neutral-500/80 px-4 py-2 text-xs font-semibold text-white cursor-wait shadow-md"
       >
         <span className="flex items-center gap-2">
           <svg className="h-3.5 w-3.5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
@@ -139,7 +139,7 @@ export default function WalletButton() {
     <div className="flex flex-col items-end gap-1">
       <button
         onClick={connect}
-        className="rounded-xl bg-[#1a5b55] px-4 py-2 text-xs font-bold text-white shadow-md hover:shadow-lg hover:bg-[#22726b] transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none cursor-pointer"
+        className="rounded-xl bg-neutral-950 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none cursor-pointer"
       >
         <span className="flex items-center gap-1.5">
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

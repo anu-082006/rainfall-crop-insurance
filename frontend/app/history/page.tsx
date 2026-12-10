@@ -24,7 +24,7 @@ import { shortenAddress } from "@/lib/utils/formatters";
 import HistoryTable from "@/components/history/HistoryTable";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import ErrorNotice from "@/components/shared/ErrorNotice";
-import { FieldLedger, CropTwinLeaves, ProtectedSproutUmbrella } from "@/components/shared/CropIllustrations";
+import { IconLedger, IconWallet, IconEmpty } from "@/components/shared/Icons";
 
 export default function HistoryPage() {
   const { address, status, connect } = useWallet();
@@ -72,8 +72,8 @@ export default function HistoryPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399]">
-              <FieldLedger className="h-4 w-4" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300">
+              <IconLedger className="h-4 w-4" />
               <span>On-Chain Audit Trail &bull; EVM Ledger</span>
             </span>
           </div>
@@ -104,13 +104,13 @@ export default function HistoryPage() {
 
       {/* ── Mock Mode Disclosure Banner (RPD Appendix A.3) ──────────── */}
       {(MOCK_MODE || !CONTRACT_ADDRESS) && showSandboxBanner && (
-        <div className="rounded-2xl bg-[#1a5b55]/10 dark:bg-[#1a5b55]/20 p-4 text-xs text-slate-700 dark:text-slate-300 shadow-md flex items-start justify-between gap-3">
+        <div className="rounded-2xl bg-neutral-500/10 dark:bg-white/20 p-4 text-xs text-slate-700 dark:text-slate-300 shadow-md flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#1a5b55]/20 text-[#1a5b55] dark:text-[#4ea399] font-bold text-[10px]">
+            <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-neutral-500/20 text-neutral-900 dark:text-neutral-300 font-bold text-[10px]">
               i
             </span>
             <div>
-              <p className="font-bold text-[#1a5b55] dark:text-[#4ea399]">Demonstration Sandbox Audit Trail</p>
+              <p className="font-bold text-neutral-900 dark:text-neutral-300">Demonstration Sandbox Audit Trail</p>
               <p className="mt-0.5 text-slate-600 dark:text-slate-400 leading-relaxed">
                 Displaying simulated contract events for testing. When connected to a live deployed smart contract, transactions and oracle payouts are indexed directly from EVM logs via <code>queryFilter()</code>.
               </p>
@@ -132,7 +132,7 @@ export default function HistoryPage() {
       {!isConnected ? (
         <div className="floating-panel p-12 text-center shadow-xl">
           <div className="mx-auto mb-4 flex items-center justify-center">
-            <CropTwinLeaves className="h-12 w-12" />
+            <IconWallet className="h-12 w-12" />
           </div>
           <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">Wallet Connection Required</h3>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
@@ -142,7 +142,7 @@ export default function HistoryPage() {
             <button
               type="button"
               onClick={connect}
-              className="rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-6 py-3 text-xs font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+              className="rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-6 py-3 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               Connect Wallet
             </button>
@@ -164,7 +164,7 @@ export default function HistoryPage() {
           <button
             type="button"
             onClick={loadData}
-            className="rounded-xl bg-[#1a5b55] hover:bg-[#22726b] px-5 py-2 text-xs font-bold text-white transition-all cursor-pointer"
+            className="rounded-xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-5 py-2 text-xs font-bold text-white dark:text-neutral-950 transition-all cursor-pointer"
           >
             Retry Loading History
           </button>
@@ -173,7 +173,7 @@ export default function HistoryPage() {
         /* ── Empty State ───────────────────────────────────────────── */
         <div className="floating-panel p-12 text-center shadow-xl">
           <div className="mx-auto mb-4 flex items-center justify-center">
-            <ProtectedSproutUmbrella className="h-16 w-16" />
+            <IconEmpty className="h-14 w-14" />
           </div>
           <p className="text-base font-bold text-slate-900 dark:text-white">No Transactions Found</p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
@@ -182,7 +182,7 @@ export default function HistoryPage() {
           <div className="mt-6">
             <Link
               href={ROUTES.CATALOGUE}
-              className="inline-flex rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:shadow-lg transition-all"
+              className="inline-flex rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-5 py-2.5 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all"
             >
               Browse Policy Catalogue &rarr;
             </Link>

@@ -11,7 +11,7 @@
  * - NOT_ELIGIBLE: "Not eligible" (rose)
  * - CLAIMED: "Claimed" (slate)
  *
- * Upgraded to borderless shadowy floating pills with Primary Green #1a5b55.
+ * Upgraded to borderless shadowy floating pills with Primary Green #0a0a0a.
  */
 
 import React from "react";
@@ -29,16 +29,16 @@ const BADGE_CONFIG: Record<
   { bg: string; text: string; shadow: string; dot: string }
 > = {
   SCHEDULED: {
-    bg: "bg-sky-50 dark:bg-sky-950/40",
-    text: "text-sky-700 dark:text-sky-300",
+    bg: "bg-neutral-50 dark:bg-neutral-950/40",
+    text: "text-neutral-700 dark:text-neutral-300",
     shadow: "shadow-xs",
-    dot: "bg-sky-500",
+    dot: "bg-neutral-500",
   },
   ACTIVE: {
-    bg: "bg-[#1a5b55]/15 dark:bg-[#1a5b55]/30",
-    text: "text-[#1a5b55] dark:text-[#4ea399]",
+    bg: "bg-neutral-500/15 dark:bg-white/30",
+    text: "text-neutral-900 dark:text-neutral-300",
     shadow: "shadow-xs",
-    dot: "bg-[#1a5b55] dark:bg-[#4ea399]",
+    dot: "bg-neutral-950 dark:bg-white",
   },
   AWAITING_REPORT: {
     bg: "bg-amber-50 dark:bg-amber-950/40",
@@ -47,7 +47,7 @@ const BADGE_CONFIG: Record<
     dot: "bg-amber-500",
   },
   ELIGIBLE: {
-    bg: "bg-[#1a5b55] text-white shadow-sm",
+    bg: "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 shadow-sm",
     text: "text-white font-extrabold",
     shadow: "shadow-sm",
     dot: "bg-white",

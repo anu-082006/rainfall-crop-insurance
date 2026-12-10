@@ -142,7 +142,7 @@ export default function ProfileForm() {
   if (status !== "connected" || !address) {
     return (
       <div className="floating-panel p-8 sm:p-12 text-center shadow-xl">
-        <div className="mx-auto mb-4 flex items-center justify-center text-[#1a5b55] dark:text-[#4ea399]">
+        <div className="mx-auto mb-4 flex items-center justify-center text-neutral-900 dark:text-neutral-300">
           <svg className="h-10 w-10" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
           </svg>
@@ -153,7 +153,7 @@ export default function ProfileForm() {
         </p>
         <button
           onClick={connect}
-          className="mt-6 rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-6 py-3 text-sm font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
+          className="mt-6 rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-6 py-3 text-sm font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
         >
           Connect MetaMask Wallet
         </button>
@@ -164,14 +164,14 @@ export default function ProfileForm() {
   return (
     <div className="space-y-6">
       {/* ── M3-PR04: Architectural Notice ──────────────────────────── */}
-      <div className="rounded-2xl bg-cyan-500/10 p-4 text-sm text-cyan-800 dark:text-cyan-200 shadow-sm">
+      <div className="rounded-2xl bg-neutral-500/10 p-4 text-sm text-neutral-800 dark:text-neutral-200 shadow-sm">
         <div className="flex gap-3">
-          <svg className="h-5 w-5 flex-shrink-0 text-cyan-600 dark:text-cyan-400 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+          <svg className="h-5 w-5 flex-shrink-0 text-neutral-600 dark:text-neutral-400 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
           </svg>
           <div>
-            <p className="font-bold text-cyan-700 dark:text-cyan-300">Off-Chain Profile &amp; AI Scope</p>
-            <p className="mt-0.5 text-cyan-800/80 dark:text-cyan-200/80 text-xs sm:text-sm leading-relaxed">
+            <p className="font-bold text-neutral-700 dark:text-neutral-300">Off-Chain Profile &amp; AI Scope</p>
+            <p className="mt-0.5 text-neutral-800/80 dark:text-neutral-200/80 text-xs sm:text-sm leading-relaxed">
               Your profile data is stored entirely in local browser storage and is never uploaded to a centralized database.
               This information feeds the <strong>AI recommendation service</strong> only. The policy coordinates
               recorded on-chain for oracle verification are chosen when you submit your enrollment.
@@ -185,7 +185,7 @@ export default function ProfileForm() {
         <div
           className={`rounded-2xl p-4 text-sm font-medium shadow-sm ${
             statusMessage.variant === "success"
-              ? "bg-[#1a5b55]/15 text-[#1a5b55] dark:text-[#4ea399]"
+              ? "bg-neutral-500/15 text-neutral-900 dark:text-neutral-300"
               : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
           }`}
         >
@@ -198,8 +198,8 @@ export default function ProfileForm() {
         <div className="floating-panel p-6 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/60 gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399]">
-                <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300">
+                <span className="h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
                 Active Profile Saved
               </span>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -273,7 +273,7 @@ export default function ProfileForm() {
                     setLatInput(preset.lat.toString());
                     setLngInput(preset.lng.toString());
                   }}
-                  className="rounded-full bg-slate-100 dark:bg-slate-800 px-3.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-[#1a5b55]/15 hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors cursor-pointer"
+                  className="rounded-full bg-slate-100 dark:bg-slate-800 px-3.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-neutral-500/15 hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors cursor-pointer"
                 >
                   {preset.name}
                 </button>
@@ -297,7 +297,7 @@ export default function ProfileForm() {
                 className={`mt-1.5 w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner outline-none transition focus:ring-2 border-none ${
                   fieldErrors.latitude
                     ? "focus:ring-rose-500/50"
-                    : "focus:ring-[#1a5b55]/50"
+                    : "focus:ring-neutral-500/50"
                 }`}
               />
               {fieldErrors.latitude && (
@@ -321,7 +321,7 @@ export default function ProfileForm() {
                 className={`mt-1.5 w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner outline-none transition focus:ring-2 border-none ${
                   fieldErrors.longitude
                     ? "focus:ring-rose-500/50"
-                    : "focus:ring-[#1a5b55]/50"
+                    : "focus:ring-neutral-500/50"
                 }`}
               />
               {fieldErrors.longitude && (
@@ -342,7 +342,7 @@ export default function ProfileForm() {
                 className={`mt-1.5 w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm capitalize text-slate-900 dark:text-slate-100 shadow-inner outline-none transition focus:ring-2 border-none ${
                   fieldErrors.crop
                     ? "focus:ring-rose-500/50"
-                    : "focus:ring-[#1a5b55]/50"
+                    : "focus:ring-neutral-500/50"
                 }`}
               >
                 {SUPPORTED_CROPS.map((c) => (
@@ -370,7 +370,7 @@ export default function ProfileForm() {
                 className={`mt-1.5 w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner outline-none transition focus:ring-2 border-none ${
                   fieldErrors.sowingDate
                     ? "focus:ring-rose-500/50"
-                    : "focus:ring-[#1a5b55]/50"
+                    : "focus:ring-neutral-500/50"
                 }`}
               />
               {fieldErrors.sowingDate && (
@@ -392,7 +392,7 @@ export default function ProfileForm() {
             )}
             <button
               type="submit"
-              className="rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-6 py-3 text-sm font-black text-white shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
+              className="rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-6 py-3 text-sm font-black text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
             >
               Save Profile
             </button>

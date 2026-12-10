@@ -11,7 +11,7 @@
  * - Derived dynamic status badge
  * - Navigation to /policies/[id]
  *
- * Upgraded to borderless shadowy floating card with Primary Green #1a5b55.
+ * Upgraded to borderless shadowy floating card with Primary Green #0a0a0a.
  */
 
 import React, { useMemo } from "react";
@@ -27,7 +27,7 @@ import {
 } from "@/lib/utils/formatters";
 import { ROUTES, RTT_DECIMALS } from "@/lib/utils/constants";
 import StatusBadge from "@/components/shared/StatusBadge";
-import { CropLeaf } from "@/components/shared/CropIllustrations";
+import { IconPolicy } from "@/components/shared/Icons";
 
 interface PolicyCardProps {
   policy: OnChainPolicy;
@@ -51,8 +51,8 @@ export default function PolicyCard({ policy }: PolicyCardProps) {
             <span className="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Policy #{policy.policyId}
             </span>
-            <h3 className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#1a5b55] dark:group-hover:text-[#4ea399] transition-colors flex items-center gap-1.5">
-              <CropLeaf className="h-4 w-4 flex-shrink-0" />
+            <h3 className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white group-hover:text-neutral-900 dark:group-hover:text-neutral-300 transition-colors flex items-center gap-1.5">
+              <IconPolicy className="h-4 w-4 flex-shrink-0" />
               <span>
                 {policy.optionId === 0
                   ? "Demo Policy (2 Hours)"
@@ -66,7 +66,7 @@ export default function PolicyCard({ policy }: PolicyCardProps) {
         {/* Location & Coordinates */}
         <div className="mt-3.5 flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
           <svg
-            className="h-3.5 w-3.5 text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0"
+            className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-300 flex-shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -127,7 +127,7 @@ export default function PolicyCard({ policy }: PolicyCardProps) {
           href={ROUTES.POLICY(policy.policyId)}
           className={`block w-full rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider transition-all ${
             status.canClaim
-              ? "bg-[#1a5b55] text-white shadow-md hover:shadow-lg hover:bg-[#22726b] hover:scale-[1.01]"
+              ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 shadow-md hover:shadow-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 hover:scale-[1.01]"
               : "bg-slate-100 dark:bg-[#0D1218] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white"
           }`}
         >

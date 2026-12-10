@@ -33,9 +33,9 @@ const VARIANT_STYLES = {
     title: "text-amber-900 dark:text-amber-100 font-bold",
   },
   info: {
-    container: "bg-cyan-50 dark:bg-cyan-950/30 text-cyan-800 dark:text-cyan-200 shadow-md",
-    icon: "text-cyan-600 dark:text-cyan-400",
-    title: "text-cyan-900 dark:text-cyan-100 font-bold",
+    container: "bg-neutral-50 dark:bg-neutral-950/30 text-neutral-800 dark:text-neutral-200 shadow-md",
+    icon: "text-neutral-600 dark:text-neutral-400",
+    title: "text-neutral-900 dark:text-neutral-100 font-bold",
   },
 };
 

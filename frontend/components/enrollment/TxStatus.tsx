@@ -41,7 +41,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {/* 1. Submitting: Awaiting signature */}
       {tx.step === "submitting" && (
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shadow-sm">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-neutral-500/15 text-neutral-600 dark:text-neutral-400 shadow-sm">
             <svg
               className="h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -122,7 +122,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
       {tx.step === "confirmed" && (
         <div className="space-y-4">
           <div className="flex items-start gap-3">
-            <div className="flex items-center justify-center text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0 mt-0.5">
+            <div className="flex items-center justify-center text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
               <svg
                 className="h-7 w-7"
                 fill="none"
@@ -141,7 +141,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Policy Enrolled Successfully!
               </h3>
-              <p className="mt-1 text-xs text-[#1a5b55] dark:text-[#4ea399] font-semibold">
+              <p className="mt-1 text-xs text-neutral-900 dark:text-neutral-300 font-semibold">
                 The smart contract has confirmed your policy enrollment.
               </p>
 
@@ -149,7 +149,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
                 {tx.policyId !== undefined && (
                   <div>
                     <span className="text-slate-500 dark:text-slate-400">Policy ID:</span>{" "}
-                    <span className="font-mono font-black text-base text-[#1a5b55] dark:text-[#4ea399] ml-1">
+                    <span className="font-mono font-black text-base text-neutral-900 dark:text-neutral-300 ml-1">
                       #{tx.policyId}
                     </span>
                   </div>
@@ -177,7 +177,7 @@ export default function TxStatus({ tx, onReset }: TxStatusProps) {
             {tx.policyId !== undefined && (
               <Link
                 href={ROUTES.POLICY(tx.policyId)}
-                className="inline-flex flex-1 items-center justify-center rounded-2xl bg-[#1a5b55] hover:bg-[#22726b] px-5 py-3 text-xs font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center rounded-2xl bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 px-5 py-3 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 View Policy #{tx.policyId} Details &rarr;
               </Link>

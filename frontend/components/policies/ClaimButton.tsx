@@ -148,15 +148,15 @@ export default function ClaimButton({
     <div className="space-y-4">
       {/* ── Screen 7: Claim Confirmation Receipt (M3-R09) ────────────────────── */}
       {step === "confirmed" && (
-        <div className="rounded-2xl bg-[#1a5b55]/15 p-6 shadow-xl">
+        <div className="rounded-2xl bg-neutral-500/15 p-6 shadow-xl">
           <div className="flex items-start gap-4">
-            <div className="flex items-center justify-center text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0 mt-0.5">
+            <div className="flex items-center justify-center text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
               <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
             </div>
             <div className="flex-1">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-900 dark:text-neutral-300">
                 Claim Confirmation (Screen 7)
               </span>
               <h4 className="text-lg font-extrabold text-slate-900 dark:text-white">
@@ -186,7 +186,7 @@ export default function ClaimButton({
                 )}
               </div>
 
-              <p className="mt-3 text-[11px] text-[#1a5b55] dark:text-[#4ea399]">
+              <p className="mt-3 text-[11px] text-neutral-900 dark:text-neutral-300">
                 * Policy status is now updated to <strong>Claimed</strong>. Only one claim is permitted per policy.
               </p>
             </div>
@@ -196,15 +196,15 @@ export default function ClaimButton({
 
       {/* ── Transaction Submitting / Pending Spinner ───────────────────────── */}
       {(step === "submitting" || step === "pending") && (
-        <div className="flex items-center gap-3 rounded-2xl bg-cyan-500/15 p-4 shadow-md">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent flex-shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl bg-neutral-500/15 p-4 shadow-md">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-neutral-500 border-t-transparent flex-shrink-0" />
           <div className="text-xs">
             <p className="font-extrabold text-slate-900 dark:text-white">
               {step === "submitting"
                 ? "Requesting Signature in MetaMask..."
                 : "Claim Transaction Pending on Blockchain..."}
             </p>
-            <p className="text-cyan-700 dark:text-cyan-300 mt-0.5">
+            <p className="text-neutral-700 dark:text-neutral-300 mt-0.5">
               {step === "submitting"
                 ? "Please confirm the transaction in your wallet popup."
                 : "Awaiting block confirmation..."}
@@ -249,7 +249,7 @@ export default function ClaimButton({
             disabled={!canClaim || step === "submitting" || step === "pending"}
             className={`w-full rounded-2xl py-4 text-sm font-black uppercase tracking-wider transition-all focus:outline-none ${
               canClaim && step !== "submitting" && step !== "pending"
-                ? "bg-[#1a5b55] hover:bg-[#22726b] text-white shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
+                ? "bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
                 : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 shadow-none cursor-not-allowed"
             }`}
           >

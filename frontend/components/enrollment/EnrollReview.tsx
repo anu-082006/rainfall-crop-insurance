@@ -82,12 +82,12 @@ export default function EnrollReview({
             <span
               className={`rounded-full px-3 py-0.5 text-xs font-bold shadow-sm ${
                 option.isDemo
-                  ? "bg-purple-500/15 text-purple-700 dark:text-purple-300"
+                  ? "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300"
                   : option.riskLabel === "Severe"
                   ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
                   : option.riskLabel === "Moderate"
                   ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                  : "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"
+                  : "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300"
               }`}
             >
               {option.riskLabel}
@@ -95,7 +95,7 @@ export default function EnrollReview({
           </div>
           <Link
             href={ROUTES.CATALOGUE}
-            className="text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] hover:underline transition-colors"
+            className="text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:underline transition-colors"
           >
             Change Option
           </Link>
@@ -111,7 +111,7 @@ export default function EnrollReview({
 
           <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trigger Threshold</span>
-            <p className="mt-0.5 text-sm font-bold text-cyan-600 dark:text-cyan-400 font-mono">
+            <p className="mt-0.5 text-sm font-bold text-neutral-600 dark:text-neutral-400 font-mono">
               {formatRainfall(option.triggerMm)}
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function EnrollReview({
 
           <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-3.5 shadow-sm">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Premium Cost</span>
-            <p className="mt-0.5 text-sm font-extrabold text-[#1a5b55] dark:text-[#4ea399]">0 RTT (Free)</p>
+            <p className="mt-0.5 text-sm font-extrabold text-neutral-900 dark:text-neutral-300">0 RTT (Free)</p>
           </div>
         </div>
 
@@ -178,9 +178,9 @@ export default function EnrollReview({
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-cyan-500/10 p-3.5 text-xs text-cyan-800 dark:text-cyan-200">
-          <strong className="text-cyan-700 dark:text-cyan-300">Smart Contract Execution Notice:</strong> The on-chain end time is computed as{" "}
-          <code className="font-mono font-bold text-cyan-800 dark:text-cyan-200 bg-cyan-500/15 px-1.5 py-0.5 rounded">startTime + durationSeconds</code>. Rainfall oracle
+        <div className="mt-4 rounded-2xl bg-neutral-500/10 p-3.5 text-xs text-neutral-800 dark:text-neutral-200">
+          <strong className="text-neutral-700 dark:text-neutral-300">Smart Contract Execution Notice:</strong> The on-chain end time is computed as{" "}
+          <code className="font-mono font-bold text-neutral-800 dark:text-neutral-200 bg-neutral-500/15 px-1.5 py-0.5 rounded">startTime + durationSeconds</code>. Rainfall oracle
           reports are submitted only after this coverage window ends.
         </div>
       </div>
@@ -191,7 +191,7 @@ export default function EnrollReview({
           <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Farmer Farm Profile</h3>
           <Link
             href={ROUTES.PROFILE}
-            className="text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] hover:underline transition-colors"
+            className="text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:underline transition-colors"
           >
             Edit Profile
           </Link>
@@ -243,9 +243,9 @@ export default function EnrollReview({
 
       {/* 4. Option 0 Demo Notice */}
       {option.isDemo && (
-        <div className="rounded-2xl bg-purple-500/10 p-4 text-xs text-purple-800 dark:text-purple-200 shadow-sm">
-          <p className="font-bold text-purple-700 dark:text-purple-300">Demo Mode Policy (Option 0)</p>
-          <p className="mt-1 text-purple-700/80 dark:text-purple-200/80 leading-relaxed">
+        <div className="rounded-2xl bg-neutral-500/10 p-4 text-xs text-neutral-800 dark:text-neutral-200 shadow-sm">
+          <p className="font-bold text-neutral-700 dark:text-neutral-300">Demo Mode Policy (Option 0)</p>
+          <p className="mt-1 text-neutral-700/80 dark:text-neutral-200/80 leading-relaxed">
             Option 0 is a 2-hour demonstration policy designed for testing oracle reports and
             payouts during review. It is not an operational insurance policy and provides no
             real financial risk coverage.
@@ -262,8 +262,8 @@ export default function EnrollReview({
         </div>
 
         {(MOCK_MODE || !CONTRACT_ADDRESS) && (
-          <div className="rounded-2xl bg-purple-500/10 px-4 py-3 text-xs text-purple-800 dark:text-purple-200 leading-relaxed shadow-sm">
-            <strong className="text-purple-700 dark:text-purple-300">Mock Mode Active:</strong> No live Member 1 smart contract is currently configured.
+          <div className="rounded-2xl bg-neutral-500/10 px-4 py-3 text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed shadow-sm">
+            <strong className="text-neutral-700 dark:text-neutral-300">Mock Mode Active:</strong> No live Member 1 smart contract is currently configured.
             This enrollment transaction will be executed via the in-browser mock contract adapter.
           </div>
         )}
@@ -302,8 +302,8 @@ export default function EnrollReview({
           className={`w-full rounded-2xl py-4 text-sm font-black uppercase tracking-wider transition-all focus:outline-none ${
             canSubmit
               ? option.isDemo
-                ? "bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-xl shadow-purple-600/30 cursor-pointer active:scale-[0.99]"
-                : "bg-[#1a5b55] hover:bg-[#22726b] text-white shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
+                ? "bg-gradient-to-r from-neutral-600 to-neutral-600 hover:from-neutral-500 hover:to-neutral-500 text-white dark:text-neutral-950 shadow-xl shadow-neutral-600/30 cursor-pointer active:scale-[0.99]"
+                : "bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 shadow-md hover:shadow-lg cursor-pointer active:scale-[0.99]"
               : "cursor-not-allowed bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 shadow-none"
           }`}
         >

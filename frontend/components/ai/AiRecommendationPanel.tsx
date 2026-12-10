@@ -4,7 +4,7 @@
  * AiRecommendationPanel.tsx
  *
  * Screen 3: AI Policy Recommendation Panel (M3-AP01 to M3-AP07, M3-AP09).
- * Upgraded to borderless shadowy floating layout with Primary Green #1a5b55.
+ * Upgraded to borderless shadowy floating layout with Primary Green #0a0a0a.
  *
  * Preserves 100% of underlying state logic, recommendation hooks, and event handlers.
  */
@@ -27,7 +27,7 @@ import {
 import { fromDateOnlyInputToUtc } from "@/lib/utils/dateHelpers";
 import { AI_API_URL, ROUTES } from "@/lib/utils/constants";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
-import { CropTwinLeaves } from "@/components/shared/CropIllustrations";
+import { IconAI } from "@/components/shared/Icons";
 
 interface AiRecommendationPanelProps {
   profile: FarmerProfile | null;
@@ -124,13 +124,13 @@ export default function AiRecommendationPanel({
       <div className="rounded-3xl floating-panel p-6 sm:p-7 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <CropTwinLeaves className="h-6 w-6 mt-0.5 flex-shrink-0" />
+            <IconAI className="h-6 w-6 mt-0.5 flex-shrink-0" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-light text-slate-900 dark:text-white">
                   AI Policy Recommendation
                 </h3>
-                <span className="rounded-full bg-[#1a5b55]/10 dark:bg-[#1a5b55]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#1a5b55] dark:text-[#4ea399]">
+                <span className="rounded-full bg-neutral-500/10 dark:bg-white/25 px-2.5 py-0.5 text-[10px] font-bold text-neutral-900 dark:text-neutral-300">
                   Advisory Layer
                 </span>
               </div>
@@ -142,7 +142,7 @@ export default function AiRecommendationPanel({
 
           <Link
             href={ROUTES.PROFILE}
-            className="inline-flex flex-shrink-0 items-center justify-center rounded-xl bg-[#1a5b55] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#22726b] hover:scale-105 transition-all"
+            className="inline-flex flex-shrink-0 items-center justify-center rounded-xl bg-neutral-950 dark:bg-white px-5 py-2.5 text-xs font-bold text-white dark:text-neutral-950 shadow-md hover:bg-neutral-800 dark:hover:bg-neutral-200 hover:scale-105 transition-all"
           >
             Configure Farm Profile &rarr;
           </Link>
@@ -225,7 +225,7 @@ export default function AiRecommendationPanel({
       {/* ── Panel Header & Disclaimers (M3-AP01, M3-AP04) ────────────────────── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 dark:border-slate-800/60">
         <div className="flex items-center gap-3">
-          <CropTwinLeaves className="h-6 w-6 flex-shrink-0" />
+          <IconAI className="h-6 w-6 flex-shrink-0" />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-lg font-light tracking-tight text-slate-900 dark:text-white">
@@ -233,11 +233,11 @@ export default function AiRecommendationPanel({
               </h2>
               {/* Mock Model Badge */}
               {isMockModel ? (
-                <span className="rounded-full bg-purple-100 dark:bg-purple-950/60 px-3 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+                <span className="rounded-full bg-neutral-100 dark:bg-neutral-950/60 px-3 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                   MOCK AI MODEL
                 </span>
               ) : (
-                <span className="rounded-full bg-[#1a5b55]/10 dark:bg-[#1a5b55]/30 px-3 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399]">
+                <span className="rounded-full bg-neutral-500/10 dark:bg-white/30 px-3 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-300">
                   Random Forest v1.0
                 </span>
               )}
@@ -250,7 +250,7 @@ export default function AiRecommendationPanel({
 
         {/* Permanent Advisory Label (M3-AP04) */}
         <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] px-4 py-2 shadow-xs text-right">
-          <p className="text-[11px] font-mono text-[#1a5b55] dark:text-[#4ea399] font-bold leading-tight">
+          <p className="text-[11px] font-mono text-neutral-900 dark:text-neutral-300 font-bold leading-tight">
             Advisory only &bull; Smart contract decides claim eligibility
           </p>
         </div>
@@ -260,24 +260,24 @@ export default function AiRecommendationPanel({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 dark:bg-[#080B0F] px-4 py-3 text-xs text-slate-600 dark:text-slate-300 font-mono shadow-xs">
         <div>
           <span className="text-slate-400">Profile Context:</span>{" "}
-          <span className="capitalize font-bold text-[#1a5b55] dark:text-[#4ea399]">{profile.crop}</span> | Sown:{" "}
+          <span className="capitalize font-bold text-neutral-900 dark:text-neutral-300">{profile.crop}</span> | Sown:{" "}
           <span className="text-slate-900 dark:text-slate-200 font-semibold">{profile.sowingDate}</span> | Farm:{" "}
           <span className="text-slate-900 dark:text-slate-200 font-semibold">
             {profile.latitude.toFixed(4)}°, {profile.longitude.toFixed(4)}°
           </span>
         </div>
         <div className="text-[11px] text-slate-500 dark:text-slate-400">
-          Model: <span className="text-[#1a5b55] dark:text-[#4ea399] font-bold">{recommendation.model_name} ({recommendation.model_version})</span> | Range:{" "}
+          Model: <span className="text-neutral-900 dark:text-neutral-300 font-bold">{recommendation.model_name} ({recommendation.model_version})</span> | Range:{" "}
           <span className="text-slate-700 dark:text-slate-300">{recommendation.trained_on_range}</span>
         </div>
       </div>
 
       {/* ── Main Recommended Option Card (M3-AP02) ─────────────────────────── */}
       {recommendedOption && (
-        <div className="relative overflow-hidden rounded-3xl floating-card p-6 sm:p-7 shadow-xl ring-2 ring-[#1a5b55] dark:ring-[#4ea399]/40">
+        <div className="relative overflow-hidden rounded-3xl floating-card p-6 sm:p-7 shadow-xl ring-2 ring-neutral-500 dark:ring-neutral-300/40">
           
           {/* Top-right Recommended Badge */}
-          <div className="absolute top-0 right-0 rounded-bl-2xl bg-[#1a5b55] px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-md">
+          <div className="absolute top-0 right-0 rounded-bl-2xl bg-neutral-950 dark:bg-white px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-white dark:text-neutral-950 shadow-md">
             Top Recommendation
           </div>
 
@@ -288,7 +288,7 @@ export default function AiRecommendationPanel({
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Option #{recommendedOption.optionId}
                 </span>
-                <span className="rounded-full bg-[#1a5b55]/15 dark:bg-[#1a5b55]/30 px-3 py-0.5 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399]">
+                <span className="rounded-full bg-neutral-500/15 dark:bg-white/30 px-3 py-0.5 text-xs font-bold text-neutral-900 dark:text-neutral-300">
                   {recommendedOption.riskLabel} Protection
                 </span>
               </div>
@@ -300,7 +300,7 @@ export default function AiRecommendationPanel({
             {/* Plain Statement of Risk (M3-AP02) */}
             <div className="rounded-2xl bg-slate-50 dark:bg-[#080B0F] p-4 shadow-xs">
               <div className="flex items-start gap-3">
-                <div className="text-[#1a5b55] dark:text-[#4ea399] flex-shrink-0 mt-0.5">
+                <div className="text-neutral-900 dark:text-neutral-300 flex-shrink-0 mt-0.5">
                   <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
@@ -324,7 +324,7 @@ export default function AiRecommendationPanel({
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Deficit Risk
                 </span>
-                <p className="mt-1 text-2xl font-black font-mono text-[#1a5b55] dark:text-[#4ea399]">
+                <p className="mt-1 text-2xl font-black font-mono text-neutral-900 dark:text-neutral-300">
                   {deficitPct}
                 </p>
                 <p className="text-[10px] text-slate-400 font-mono">probability_below_trigger</p>
@@ -357,7 +357,7 @@ export default function AiRecommendationPanel({
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Suggested Start
                 </span>
-                <p className="mt-1 font-mono text-lg font-bold text-cyan-600 dark:text-cyan-300">
+                <p className="mt-1 font-mono text-lg font-bold text-neutral-600 dark:text-neutral-300">
                   {recommendation.suggested_start_date}
                 </p>
                 <p className="text-[10px] text-slate-400 font-mono">Stage alignment</p>
@@ -371,7 +371,7 @@ export default function AiRecommendationPanel({
                   href={`${ROUTES.ENROLL}?option=${recommendedOption.optionId}${
                     suggestedStartUnix ? `&suggestedStart=${suggestedStartUnix}` : ""
                   }`}
-                  className="inline-flex items-center justify-center rounded-xl bg-[#1a5b55] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:shadow-lg hover:bg-[#22726b] hover:scale-[1.01] transition-all focus:outline-none"
+                  className="inline-flex items-center justify-center rounded-xl bg-neutral-950 dark:bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white dark:text-neutral-950 shadow-md hover:shadow-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 hover:scale-[1.01] transition-all focus:outline-none"
                 >
                   Select Recommended Option &amp; Pre-fill Date &rarr;
                 </Link>
@@ -424,7 +424,7 @@ export default function AiRecommendationPanel({
                 <div
                   key={opt.optionId}
                   className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3 px-3 rounded-2xl transition ${
-                    isSelected ? "bg-[#1a5b55]/10 dark:bg-[#1a5b55]/20 shadow-xs" : "hover:bg-slate-50 dark:hover:bg-slate-900/50"
+                    isSelected ? "bg-neutral-500/10 dark:bg-white/20 shadow-xs" : "hover:bg-slate-50 dark:hover:bg-slate-900/50"
                   }`}
                 >
                   <div className="min-w-[180px]">
@@ -433,7 +433,7 @@ export default function AiRecommendationPanel({
                         Option #{opt.optionId}
                       </span>
                       {opt.isDemo ? (
-                        <span className="rounded-full bg-purple-100 dark:bg-purple-950/60 px-2 py-0.5 text-[10px] font-mono font-bold text-purple-700 dark:text-purple-300">
+                        <span className="rounded-full bg-neutral-100 dark:bg-neutral-950/60 px-2 py-0.5 text-[10px] font-mono font-bold text-neutral-700 dark:text-neutral-300">
                           Demo (2h)
                         </span>
                       ) : (
@@ -443,14 +443,14 @@ export default function AiRecommendationPanel({
                               ? "bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300"
                               : opt.riskLabel === "Moderate"
                               ? "bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300"
-                              : "bg-sky-100 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300"
+                              : "bg-neutral-100 dark:bg-neutral-950/40 text-neutral-700 dark:text-neutral-300"
                           }`}
                         >
                           {opt.riskLabel}
                         </span>
                       )}
                       {isSelected && (
-                        <span className="rounded-full bg-[#1a5b55] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase text-white shadow-xs">
+                        <span className="rounded-full bg-neutral-950 dark:bg-white px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase text-white dark:text-neutral-950 shadow-xs">
                           AI Top Pick
                         </span>
                       )}
@@ -465,7 +465,7 @@ export default function AiRecommendationPanel({
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-xs font-mono">
                           <span className="text-slate-500 text-[11px]">Deficit Probability:</span>
-                          <span className="font-bold text-[#1a5b55] dark:text-[#4ea399]">
+                          <span className="font-bold text-neutral-900 dark:text-neutral-300">
                             {formatProbability(optApp.probability_below_trigger)}
                           </span>
                         </div>
@@ -473,10 +473,10 @@ export default function AiRecommendationPanel({
                           <div
                             className={`h-full rounded-full ${
                               optApp.probability_below_trigger > 0.6
-                                ? "bg-[#1a5b55] dark:bg-[#4ea399]"
+                                ? "bg-neutral-950 dark:bg-white"
                                 : optApp.probability_below_trigger > 0.35
                                 ? "bg-amber-500"
-                                : "bg-sky-500"
+                                : "bg-neutral-500"
                             }`}
                             style={{
                               width: `${Math.round(optApp.probability_below_trigger * 100)}%`,
@@ -498,7 +498,7 @@ export default function AiRecommendationPanel({
                       }`}
                       className={`inline-block rounded-xl px-4 py-2 text-xs font-mono font-bold transition shadow-xs ${
                         isSelected
-                          ? "bg-[#1a5b55] text-white hover:bg-[#22726b]"
+                          ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
                       }`}
                     >
@@ -514,7 +514,7 @@ export default function AiRecommendationPanel({
 
       {/* Expandable Note on Model Limitations */}
       <details className="rounded-2xl bg-slate-50 dark:bg-[#080B0F] p-4 text-xs text-slate-500 dark:text-slate-400 transition shadow-xs">
-        <summary className="cursor-pointer font-bold text-slate-800 dark:text-slate-200 hover:text-[#1a5b55]">
+        <summary className="cursor-pointer font-bold text-slate-800 dark:text-slate-200 hover:text-neutral-900">
           Model Limitations &amp; Agricultural Methodology (RPD M3-AP09)
         </summary>
         <div className="mt-3 space-y-2 text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/60 dark:border-slate-800/60 pt-3 font-mono text-[11px]">

@@ -18,11 +18,7 @@ import { OnChainPolicy } from "@/lib/mock/mockPolicies";
 import { PolicyStatusResult } from "@/lib/contract/policyStatus";
 import { formatRtt } from "@/lib/utils/formatters";
 import { RTT_DECIMALS } from "@/lib/utils/constants";
-import {
-  HarvestPayoutCoins,
-  RainCloudCrop,
-  LeafShield,
-} from "@/components/shared/CropIllustrations";
+import { IconPayout, IconRain, IconClock } from "@/components/shared/Icons";
 
 interface ResultCardProps {
   policy: OnChainPolicy;
@@ -51,7 +47,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
         {status.code === "CLAIMED" && (
           <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-5 shadow-sm">
             <div className="flex items-center gap-3">
-              <HarvestPayoutCoins className="h-8 w-8 flex-shrink-0" />
+              <IconPayout className="h-8 w-8 flex-shrink-0" />
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Status: Settled
@@ -72,11 +68,11 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
 
         {/* Outcome 2: Eligible (Ready to claim) */}
         {status.code === "ELIGIBLE" && (
-          <div className="rounded-2xl bg-[#1a5b55]/10 p-5 shadow-md">
+          <div className="rounded-2xl bg-neutral-500/10 p-5 shadow-md">
             <div className="flex items-center gap-3">
-              <HarvestPayoutCoins className="h-8 w-8 flex-shrink-0" />
+              <IconPayout className="h-8 w-8 flex-shrink-0" />
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399]">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-300">
                   Deficit Condition Satisfied
                 </span>
                 <h4 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -104,7 +100,7 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
         {status.code === "NOT_ELIGIBLE" && (
           <div className="rounded-2xl bg-rose-500/10 p-5 shadow-sm">
             <div className="flex items-center gap-3">
-              <RainCloudCrop className="h-8 w-8 flex-shrink-0" />
+              <IconRain className="h-8 w-8 flex-shrink-0" />
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                   Contract Verdict
@@ -135,9 +131,9 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
           status.code === "AWAITING_REPORT") && (
           <div className="rounded-2xl bg-slate-50 dark:bg-[#0D1218] p-5 shadow-sm">
             <div className="flex items-center gap-3">
-              <LeafShield className="h-8 w-8 flex-shrink-0" />
+              <IconClock className="h-8 w-8 flex-shrink-0" />
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                   Evaluation Pending
                 </span>
                 <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -160,8 +156,8 @@ export default function ResultCard({ policy, status }: ResultCardProps) {
         )}
 
         {/* Mandatory Architectural Disclosure */}
-        <div className="rounded-2xl bg-cyan-500/10 p-4 text-xs text-cyan-800 dark:text-cyan-200">
-          <strong className="text-cyan-700 dark:text-cyan-300">Smart Contract Authority:</strong> Payout eligibility is determined solely by the smart
+        <div className="rounded-2xl bg-neutral-500/10 p-4 text-xs text-neutral-800 dark:text-neutral-200">
+          <strong className="text-neutral-700 dark:text-neutral-300">Smart Contract Authority:</strong> Payout eligibility is determined solely by the smart
           contract comparing recorded oracle precipitation against the fixed trigger. AI models are strictly
           advisory and have no role or authority in determining claim eligibility.
         </div>

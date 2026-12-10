@@ -9,9 +9,9 @@
   --foreground: #0F172A;
   --surface: #FFFFFF;
   --surface-secondary: #F8FAFC;
-  --brand-green: #1a5b55;
-  --brand-green-hover: #22726b;
-  --brand-green-light: #e8f3f2;
+  --brand-green: #0a0a0a;
+  --brand-green-hover: #262626;
+  --brand-green-light: #f1f1f1;
   --accent-amber: #D97706;
   --accent-cyan: #0284C7;
   color-scheme: light;
@@ -23,9 +23,9 @@
   --foreground: #F8FAFC;
   --surface: #0B0F14;
   --surface-secondary: #121820;
-  --brand-green: #1a5b55;
-  --brand-green-hover: #22726b;
-  --brand-green-light: rgba(26, 91, 85, 0.15);
+  --brand-green: #f2f2f2;
+  --brand-green-hover: #d4d4d4;
+  --brand-green-light: rgba(255, 255, 255, 0.1);
   --accent-amber: #F59E0B;
   --accent-cyan: #38BDF8;
   color-scheme: dark;
@@ -180,26 +180,28 @@ select,
 .floating-pill {
   border: none !important;
   border-radius: 9999px;
-  background: rgba(26, 91, 85, 0.1);
-  color: #1a5b55;
+  background: rgba(10, 10, 10, 0.07);
+  color: #0a0a0a;
   font-weight: 600;
 }
 
 .dark .floating-pill {
-  background: rgba(26, 91, 85, 0.22);
-  color: #4ea399;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f2f2f2;
 }
 
 /* Primary Brand Button Styling - clean matte, solid */
 .btn-brand {
-  background-color: #1a5b55;
+  background-color: #0a0a0a;
   color: #FFFFFF;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
   transition: all 0.2s ease;
 }
 
+.dark .btn-brand { background-color: #f2f2f2; color: #0a0a0a; }
+.dark .btn-brand:hover { background-color: #d4d4d4; }
 .btn-brand:hover {
-  background-color: #22726b;
+  background-color: #262626;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
@@ -247,12 +249,12 @@ select,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 91, 85, 0.3);
+  background: rgba(115, 115, 115, 0.4);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(26, 91, 85, 0.5);
+  background: rgba(163, 163, 163, 0.5);
 }
 
 /* Suppress Next.js 15 devtools overlay and floating indicators */
@@ -265,3 +267,21 @@ div:has(> button[data-nextjs-dev-tools-button]) {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* ── Flat line theme (matches the landing page): hairline borders, square corners, no shadows ── */
+.floating-panel, .glass-panel, .floating-card, .glass-card {
+  background: transparent !important;
+  border: 1px solid rgba(10, 10, 10, 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.dark .floating-panel, .dark .glass-panel, .dark .floating-card, .dark .glass-card {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.floating-card:hover, .glass-card:hover { transform: none !important; border-color: currentColor !important; }
+.floating-pill { border-radius: 0 !important; background: transparent !important; border: 1px solid currentColor !important; font-weight: 400 !important; }
+.floating-navbar { box-shadow: none !important; border-bottom: 1px solid rgba(128, 128, 128, 0.2) !important; }
+main :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl) { border-radius: 0 !important; }
+main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) { box-shadow: none !important; }
+main :is(.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl):is([class*="bg-slate-50"], [class*="bg-white"], [class*="0D1218"], [class*="080B0F"]) { border: 1px solid rgba(128, 128, 128, 0.25); }
+main h1, main h2, main h3 { font-weight: 300 !important; letter-spacing: -0.02em; }

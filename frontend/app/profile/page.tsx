@@ -11,7 +11,7 @@ import React from "react";
 import Link from "next/link";
 import ProfileForm from "@/components/profile/ProfileForm";
 import { ROUTES } from "@/lib/utils/constants";
-import { FarmFieldPlot } from "@/components/shared/CropIllustrations";
+import { IconFarm } from "@/components/shared/Icons";
 
 export default function ProfilePage() {
   return (
@@ -19,15 +19,15 @@ export default function ProfilePage() {
       {/* Page Header & Breadcrumb */}
       <div>
         <nav className="mb-2 text-xs font-mono text-slate-500">
-          <Link href={ROUTES.DASHBOARD} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+          <Link href={ROUTES.DASHBOARD} className="hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors">
             Dashboard
           </Link>{" "}
           &gt;{" "}
           <span className="font-semibold text-slate-700 dark:text-slate-300">Farmer Profile</span>
         </nav>
         <div className="flex items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399]">
-            <FarmFieldPlot className="h-4 w-4" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300">
+            <IconFarm className="h-4 w-4" />
             <span>AI Calibration &amp; Farm Context</span>
           </span>
         </div>

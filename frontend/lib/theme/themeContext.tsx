@@ -6,7 +6,7 @@
  * Provides Light / Dark theme toggling support:
  * - Dark mode: Pure Pitch Black (#000000)
  * - Light mode: Pure Crisp White (#FFFFFF)
- * - Primary Green: #1a5b55
+ * - Primary Green: #0a0a0a
  * - Persisted in localStorage
  * - Seamlessly toggles the 'dark' class on <html>
  */

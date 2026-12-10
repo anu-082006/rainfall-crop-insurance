@@ -114,9 +114,9 @@ export default function StartDatePicker({
     <div className="space-y-4">
       {/* AI Pre-fill Notification (M3-E08) */}
       {aiSuggestedDate && (
-        <div className="flex items-center justify-between rounded-2xl bg-[#1a5b55]/15 px-4 py-3 text-xs text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
+        <div className="flex items-center justify-between rounded-2xl bg-neutral-500/15 px-4 py-3 text-xs text-neutral-900 dark:text-neutral-300 shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+            <span className="inline-flex h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
             <span>
               <strong className="font-extrabold">AI Suggested Start:</strong>{" "}
               <span className="font-mono font-bold">{formatUtcDateTime(aiSuggestedDate)}</span>
@@ -150,7 +150,7 @@ export default function StartDatePicker({
                 value={demoDateUtcString}
                 min={toDateOnlyInput(Math.floor(Date.now() / 1000))}
                 onChange={(e) => handleDemoDateOrHourChange(e.target.value, demoHourUtc)}
-                className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500/40 disabled:opacity-50 border-none"
+                className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-neutral-500/40 disabled:opacity-50 border-none"
               />
             </div>
 
@@ -165,7 +165,7 @@ export default function StartDatePicker({
                 onChange={(e) =>
                   handleDemoDateOrHourChange(demoDateUtcString, Number(e.target.value))
                 }
-                className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500/40 disabled:opacity-50 border-none"
+                className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-neutral-500/40 disabled:opacity-50 border-none"
               >
                 {Array.from({ length: 24 }, (_, i) => (
                   <option key={i} value={i} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
@@ -182,7 +182,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setNextHour}
-              className="rounded-xl bg-purple-500/15 px-3 py-1.5 text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
             >
               Next Full Hour
             </button>
@@ -190,13 +190,13 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={() => onChange(getNextFullHourUnix() + 3600 * 2)}
-              className="rounded-xl bg-purple-500/15 px-3 py-1.5 text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
             >
               +2 Hours
             </button>
           </div>
 
-          <p className="text-xs text-purple-700 dark:text-purple-300/80">
+          <p className="text-xs text-neutral-700 dark:text-neutral-300/80">
             <strong className="font-bold">Full-Hour Rule:</strong> Demo policy start time is locked to exact full hours
             (:00:00) per contract specifications.
           </p>
@@ -215,7 +215,7 @@ export default function StartDatePicker({
               min={minUtcDayString}
               value={standardDateString}
               onChange={handleStandardDateChange}
-              className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#1a5b55]/50 disabled:opacity-50 border-none"
+              className="mt-1.5 block w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 shadow-inner focus:outline-none focus:ring-2 focus:ring-neutral-500/50 disabled:opacity-50 border-none"
             />
           </div>
 
@@ -225,7 +225,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setTomorrowUtc}
-              className="rounded-xl bg-[#1a5b55]/15 px-3 py-1.5 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] hover:bg-[#1a5b55]/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             >
               Tomorrow (00:00 UTC)
             </button>
@@ -233,7 +233,7 @@ export default function StartDatePicker({
               type="button"
               disabled={disabled}
               onClick={setNextMondayUtc}
-              className="rounded-xl bg-[#1a5b55]/15 px-3 py-1.5 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] hover:bg-[#1a5b55]/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+              className="rounded-xl bg-neutral-500/15 px-3 py-1.5 text-xs font-bold text-neutral-900 dark:text-neutral-300 hover:bg-neutral-500/25 transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             >
               Next Monday (00:00 UTC)
             </button>

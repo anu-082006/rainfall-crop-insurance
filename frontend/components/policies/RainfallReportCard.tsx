@@ -32,7 +32,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
       return {
         type: "below" as const,
         label: "Below Trigger (Eligible)",
-        badgeStyle: "bg-[#1a5b55]/15 text-[#1a5b55] dark:text-[#4ea399] shadow-xs",
+        badgeStyle: "bg-neutral-500/15 text-neutral-900 dark:text-neutral-300 shadow-xs",
         message: `Observed rainfall (${rainfallMm} mm) is strictly below the ${thresholdMm} mm trigger threshold.`,
       };
     } else if (rainfallMm === thresholdMm) {
@@ -67,8 +67,8 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
         </div>
 
         {/* Provenance Tag (M3-R07) */}
-        <div className="inline-flex items-center gap-1.5 self-start rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
-          <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+        <div className="inline-flex items-center gap-1.5 self-start rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300 shadow-xs">
+          <span className="h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
           <span>Source: {dataSource}</span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Trigger Threshold
               </span>
-              <p className="mt-1 text-2xl font-black text-cyan-600 dark:text-cyan-400 font-mono">
+              <p className="mt-1 text-2xl font-black text-neutral-600 dark:text-neutral-400 font-mono">
                 {formatRainfall(thresholdMm)}
               </p>
               <p className="text-[11px] text-slate-500 font-mono">Contract deficit line</p>
@@ -138,7 +138,7 @@ export default function RainfallReportCard({ policy, status }: RainfallReportCar
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Trigger Threshold
               </span>
-              <p className="mt-1 text-xl font-black text-cyan-600 dark:text-cyan-400 font-mono">
+              <p className="mt-1 text-xl font-black text-neutral-600 dark:text-neutral-400 font-mono">
                 {formatRainfall(thresholdMm)}
               </p>
               <p className="text-[11px] text-slate-500 font-mono">Deficit threshold</p>

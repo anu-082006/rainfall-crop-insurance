@@ -60,7 +60,7 @@ export type SupportedCrop = (typeof SUPPORTED_CROPS)[number];
 
 // ── Navigation routes ─────────────────────────────────────────────────────────
 export const ROUTES = {
-  DASHBOARD: "/",
+  DASHBOARD: "/dashboard",
   PROFILE: "/profile",
   CATALOGUE: "/catalogue",
   ENROLL: "/enroll",

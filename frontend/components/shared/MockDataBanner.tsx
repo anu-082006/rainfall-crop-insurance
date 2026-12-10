@@ -16,10 +16,10 @@ export default function MockDataBanner() {
     <div
       role="status"
       aria-label="Mock data active"
-      className="flex flex-wrap items-center justify-center gap-2 bg-purple-900/10 dark:bg-purple-950/40 px-4 py-1.5 text-center text-xs font-semibold text-purple-700 dark:text-purple-300 backdrop-blur-md shadow-xs"
+      className="flex flex-wrap items-center justify-center gap-2 bg-neutral-900/10 dark:bg-neutral-950/40 px-4 py-1.5 text-center text-xs font-semibold text-neutral-700 dark:text-neutral-300 backdrop-blur-md shadow-xs"
     >
       <svg
-        className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400 flex-shrink-0"
+        className="h-3.5 w-3.5 text-neutral-600 dark:text-neutral-400 flex-shrink-0"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth={2}
@@ -35,7 +35,7 @@ export default function MockDataBanner() {
       <span>
         SIMULATION MODE ACTIVE — Illustrative testnet data. No real financial tokens used.
       </span>
-      <span className="rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-mono text-purple-700 dark:text-purple-300 font-bold">
+      <span className="rounded-full bg-neutral-500/15 px-2.5 py-0.5 text-[10px] font-mono text-neutral-700 dark:text-neutral-300 font-bold">
         NEXT_PUBLIC_MOCK_MODE=true
       </span>
     </div>

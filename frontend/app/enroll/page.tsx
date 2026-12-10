@@ -35,7 +35,7 @@ import { ROUTES } from "@/lib/utils/constants";
 import StartDatePicker from "@/components/enrollment/StartDatePicker";
 import EnrollReview from "@/components/enrollment/EnrollReview";
 import TxStatus, { TxDetails } from "@/components/enrollment/TxStatus";
-import { CropTwinLeaves, CropSeedPacket } from "@/components/shared/CropIllustrations";
+import { IconPolicy, IconEnroll } from "@/components/shared/Icons";
 
 function EnrollContent() {
   const searchParams = useSearchParams();
@@ -201,7 +201,7 @@ function EnrollContent() {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#1a5b55] border-t-transparent" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-neutral-500 border-t-transparent" />
           <p className="mt-4 text-sm font-mono text-slate-400">Loading policy terms from catalogue...</p>
         </div>
       </div>
@@ -213,23 +213,23 @@ function EnrollContent() {
       {/* Page Heading & Breadcrumb */}
       <div>
         <nav className="mb-2 text-xs font-mono text-slate-500">
-          <Link href={ROUTES.DASHBOARD} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+          <Link href={ROUTES.DASHBOARD} className="hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors">
             Dashboard
           </Link>{" "}
           &gt;{" "}
-          <Link href={ROUTES.CATALOGUE} className="hover:text-[#1a5b55] dark:hover:text-[#4ea399] transition-colors">
+          <Link href={ROUTES.CATALOGUE} className="hover:text-neutral-900 dark:hover:text-neutral-300 transition-colors">
             Catalogue
           </Link>{" "}
           &gt; <span className="text-slate-700 dark:text-slate-300 font-semibold">Review &amp; Enroll</span>
         </nav>
         <div className="flex items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a5b55]/15 px-3 py-1 text-xs font-bold text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
-            <CropSeedPacket className="h-4 w-4" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-500/15 px-3 py-1 text-xs font-bold text-neutral-900 dark:text-neutral-300 shadow-xs">
+            <IconPolicy className="h-4 w-4" />
             <span>Parametric Smart Contract Enrollment</span>
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-light text-slate-900 dark:text-white flex items-center gap-2.5">
-          <CropTwinLeaves className="h-8 w-8" />
+          <IconEnroll className="h-8 w-8" />
           <span>Review &amp; Enroll Policy</span>
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -241,7 +241,7 @@ function EnrollContent() {
       <div className="floating-panel p-5 shadow-xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <label htmlFor="option-select" className="text-xs font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399]">
+            <label htmlFor="option-select" className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-300">
               Select Catalogue Option
             </label>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -256,7 +256,7 @@ function EnrollContent() {
               setSelectedOptionId(Number(e.target.value));
               setTx({ step: "idle" });
             }}
-            className="rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white shadow-inner focus:outline-none focus:ring-2 focus:ring-[#1a5b55]/50 border-none cursor-pointer"
+            className="rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white shadow-inner focus:outline-none focus:ring-2 focus:ring-neutral-500/50 border-none cursor-pointer"
           >
             {catalogue.map((opt) => (
               <option key={opt.optionId} value={opt.optionId} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
@@ -287,7 +287,7 @@ function EnrollContent() {
           <div className="space-y-6 lg:col-span-6">
             <div className="floating-panel p-6 shadow-xl">
               <div className="border-b border-slate-100 dark:border-slate-800/60 pb-3.5">
-                <span className="inline-block rounded-full bg-cyan-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 shadow-sm">
+                <span className="inline-block rounded-full bg-neutral-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-400 shadow-sm">
                   Step 1 of 2
                 </span>
                 <h2 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
@@ -330,8 +330,8 @@ function EnrollContent() {
                     <span className="capitalize text-slate-900 dark:text-white font-bold">{profile.crop}</span>{" "}
                     <span className="text-slate-500 font-mono">(Sown: {profile.sowingDate})</span>
                   </p>
-                  <p className="mt-2 text-[#1a5b55] dark:text-[#4ea399] font-bold flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#1a5b55] dark:bg-[#4ea399]" />
+                  <p className="mt-2 text-neutral-900 dark:text-neutral-300 font-bold flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-neutral-950 dark:bg-white" />
                     Profile is ready for on-chain submission
                   </p>
                 </div>
@@ -343,7 +343,7 @@ function EnrollContent() {
                   </p>
                   <Link
                     href={ROUTES.PROFILE}
-                    className="mt-2.5 inline-block font-bold text-[#1a5b55] dark:text-[#4ea399] hover:underline"
+                    className="mt-2.5 inline-block font-bold text-neutral-900 dark:text-neutral-300 hover:underline"
                   >
                     Go to Profile Setup &rarr;
                   </Link>
@@ -359,7 +359,7 @@ function EnrollContent() {
           <div className="space-y-6 lg:col-span-6">
             <div className="floating-panel p-6 shadow-xl">
               <div className="border-b border-slate-100 dark:border-slate-800/60 pb-3.5">
-                <span className="inline-block rounded-full bg-[#1a5b55]/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#1a5b55] dark:text-[#4ea399] shadow-xs">
+                <span className="inline-block rounded-full bg-neutral-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-300 shadow-xs">
                   Step 2 of 2
                 </span>
                 <h2 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
@@ -397,7 +397,7 @@ export default function EnrollPage() {
       fallback={
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="text-center">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#1a5b55] border-t-transparent" />
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-neutral-500 border-t-transparent" />
             <p className="mt-4 text-sm font-mono text-slate-400">Loading enrollment review...</p>
           </div>
         </div>

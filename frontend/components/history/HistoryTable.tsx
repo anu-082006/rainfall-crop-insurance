@@ -78,7 +78,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
               onClick={() => setFilterType(tab.id)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 filterType === tab.id
-                  ? "bg-[#1a5b55] text-white shadow-md"
+                  ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 shadow-md"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -94,7 +94,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search Policy ID or Tx..."
-            className="w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#1a5b55]/50 shadow-inner border-none"
+            className="w-full rounded-2xl bg-slate-100 dark:bg-[#070A0F] px-4 py-2 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-neutral-500/50 shadow-inner border-none"
           />
           {searchQuery && (
             <button
@@ -120,7 +120,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
               setFilterType("ALL");
               setSearchQuery("");
             }}
-            className="text-[#1a5b55] dark:text-[#4ea399] hover:underline font-bold cursor-pointer"
+            className="text-neutral-900 dark:text-neutral-300 hover:underline font-bold cursor-pointer"
           >
             Reset Filters
           </button>
@@ -163,13 +163,13 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                   let eventLabel: string = evt.eventName;
 
                   if (evt.eventType === "ENROLLMENT") {
-                    badgeClass = "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300";
+                    badgeClass = "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300";
                     eventLabel = "Policy Enrolled";
                   } else if (evt.eventType === "REPORT") {
-                    badgeClass = "bg-purple-500/15 text-purple-700 dark:text-purple-300";
+                    badgeClass = "bg-neutral-500/15 text-neutral-700 dark:text-neutral-300";
                     eventLabel = "Oracle Report";
                   } else if (evt.eventType === "CLAIM") {
-                    badgeClass = "bg-[#1a5b55]/15 text-[#1a5b55] dark:text-[#4ea399]";
+                    badgeClass = "bg-neutral-500/15 text-neutral-900 dark:text-neutral-300";
                     eventLabel = "Claim Paid";
                   }
 
@@ -184,7 +184,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                             {eventLabel}
                           </span>
                           {evt.isMock && (
-                            <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[9px] font-bold text-purple-700 dark:text-purple-300">
+                            <span className="rounded bg-neutral-500/15 px-1.5 py-0.5 text-[9px] font-bold text-neutral-700 dark:text-neutral-300">
                               MOCK
                             </span>
                           )}
@@ -195,7 +195,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                       <td className="whitespace-nowrap px-4 py-3.5 font-mono">
                         <Link
                           href={ROUTES.POLICY(evt.policyId)}
-                          className="font-bold text-[#1a5b55] dark:text-[#4ea399] hover:underline transition-colors"
+                          className="font-bold text-neutral-900 dark:text-neutral-300 hover:underline transition-colors"
                         >
                           Policy #{evt.policyId} &rarr;
                         </Link>
@@ -210,7 +210,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                               <span>Option #{evt.details.optionId}</span>
                             )}
                             {evt.details.rainfallMm !== undefined && (
-                              <span className="text-cyan-600 dark:text-cyan-400 font-semibold">Precipitation: {evt.details.rainfallMm} mm</span>
+                              <span className="text-neutral-600 dark:text-neutral-400 font-semibold">Precipitation: {evt.details.rainfallMm} mm</span>
                             )}
                             {evt.details.amountRtt && (
                               <span className="font-bold text-amber-600 dark:text-amber-400">
@@ -246,7 +246,7 @@ export default function HistoryTable({ events }: HistoryTableProps) {
                             onClick={() => handleCopyHash(evt.transactionHash)}
                             className={`rounded-lg px-2 py-0.5 text-[10px] font-bold transition-all cursor-pointer ${
                               isCopied
-                                ? "bg-[#1a5b55] text-white"
+                                ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950"
                                 : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                             }`}
                             title="Copy full transaction hash to clipboard"

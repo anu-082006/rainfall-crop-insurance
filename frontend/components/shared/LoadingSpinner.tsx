@@ -43,7 +43,7 @@ export default function LoadingSpinner({
       className={`flex items-center gap-3 text-slate-400 ${centered ? "justify-center" : ""} ${className}`}
     >
       <svg
-        className={`animate-spin flex-shrink-0 text-emerald-400 ${SIZE_CLASSES[size]}`}
+        className={`animate-spin flex-shrink-0 text-neutral-400 ${SIZE_CLASSES[size]}`}
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden
